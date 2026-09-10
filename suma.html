@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+
+</head>
+
+<body>
+    <h1>Suma</h1>
+    <br>
+    Número 1: <input type="text" value="" id="n1" size="5">
+    <br>
+    Número 2: <input type="text" value="" id="n2" size="5">
+    <button onclick="sumar()">+</button>
+    <br>
+    Resultado: <input type="text" value="" id="result" size="5">
+    <div id="div"></div>
+</body>
+<script type="text/javascript">
+    function sumar() {
+        n1 = document.getElementById("n1").value
+        n2 = document.getElementById("n2").value
+        suma = Number(n1) + Number(n2)
+        document.getElementById("result").value = suma
+        document.getElementById("div").innerHTML = "Has hecho una suma: " + suma
+    }
+</script>
+
+</html>
