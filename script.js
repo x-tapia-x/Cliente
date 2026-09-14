@@ -18,40 +18,49 @@ function ejercicio2() {
 }
 
 function ejercicio3() {
-    n1 = document.getElementById("n1").value
-    n2 = document.getElementById("n2").value
+    n2 = Number(document.getElementById("n2").value)
+    n3 = Number(document.getElementById("n3").value)
     oper = document.getElementById("oper").value
     errores = 0
-    result=0
+    result = 0
 
-    if (n1 == '' || n2 == '' || oper == '') {
-        alert("Hay almenos una caja vacía")
+    if (n2 == '' || n3 == '' || oper == '') {
+        // alert("Hay almenos una caja vacía")
+        console.log("n2: "+n2+"  n3:"+n3+"  oper:"+oper)
+        console.log("Hay elementos vacios")
         errores++
     }
 
-    if (isNaN(n1)) {
-        alert("El primer dato no es un Número")
-        errores++
-    }
     if (isNaN(n2)) {
-        alert("El segundo dato no es un Número")
+        // alert("El primer dato no es un Número")
+        console.log("N1 no es un número")
         errores++
     }
-    if (oper == "+" || oper == "-" || oper == "*" || oper == "/") {
-        alert("Operación incorrecta")
+    if (isNaN(n3)) {
+        // alert("El segundo dato no es un Número")
+        console.log("N2 no es un número")
+        errores++
+    }
+    if (oper != "+" && oper != "-" && oper != "*" && oper != "/") {
+        // alert("Operación incorrecta")
+        console.log("operacion incorrecta")
         errores++
     }
 
-    if (oper == "+") {
-        result = n1 + n2
-    } else if (oper == "-") {
-        result = n1 - n2
-    } else if (oper == "*") {
-        result = n1 * n2
-    } else if (oper == "/") {
-        result = n1 / n2
-    }
+    if (errores == 0) {
+        if (oper == "+") {
+            result = n2 + n3
+        } else if (oper == "-") {
+            result = n2 - n3
+        } else if (oper == "*") {
+            result = n2 * n3
+        } else if (oper == "/") {
+            result = n2 / n3
+        }
 
-    res = document.getElementById("res").value = result
+        res = document.getElementById("res").value = result
+    } else {
+        alert("Hay errores. No es posible realizar la operación")
+    }
 
 }
