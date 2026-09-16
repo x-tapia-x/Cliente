@@ -11,12 +11,15 @@
 
 </body>
 <script>
-    let num="", suma = 0;
+    let num = "", suma = 0;
     while (num.toUpperCase() != "FIN") {
         num = prompt("Ingresa un número: ")
         if (num.toUpperCase() != "FIN") {
-            suma = Number(suma) + Number(num)
-            console.log("Suma: "+suma)
+            numero = parseInt(num)
+            if (!isNaN(num)) {
+                suma = Number(suma) + numero
+            }
+            console.log("Suma: " + suma)
         }
     }
     alert("Total suma: " + suma)

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+</body>
+<script>
+    correcto = false;
+    while (!correcto) {
+        nota = prompt("Escribe una nota: ")
+        nota = Number(nota)
+        if (!Number.isNaN(nota) && Number.isInteger(nota)) {
+            if (nota >= 0 && nota <= 10) {
+                correcto = true;
+            } else {
+                console.log("No está entre 0 y 10")
+            }
+        } else {
+            console.log("No es un número entero")
+        }
+    }
+
+    if(nota<=4){
+        alert("SUSPENSO")        
+    } else if(nota<=6){
+        alert("APROBADO")        
+    } else if(nota<=8){
+        alert("NOTABLE")        
+    } else {
+        alert("SOBRESALIENTE")
+    }
+
+
+</script>
+
+</html>

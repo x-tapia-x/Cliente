@@ -62,5 +62,4 @@ function ejercicio3() {
     } else {
         alert("Hay errores. No es posible realizar la operación")
     }
-
 }
