@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 01 Fechas</title>
+</head>
+
+<body>
+
+    <script>
+        nacimiento = new Date(2004, 2, 15); // Año, mes (0-11), día
+        console.log("Mi fecha de nacimiento es: " + nacimiento.toDateString());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.toLocaleDateString());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.toLocaleString());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.toTimeString());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.toUTCString());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.toISOString());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.toJSON());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.toString());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.valueOf());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getDate());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getDay());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getFullYear());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getHours());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getMilliseconds());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getMinutes());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getMonth());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getSeconds());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getTime());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getTimezoneOffset());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getUTCDate());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getUTCDay());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getUTCFullYear());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getUTCHours());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getUTCMilliseconds());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getUTCMinutes());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getUTCMonth());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getUTCSeconds());
+        console.log("Mi fecha de nacimiento es: " + nacimiento.getYear());
+
+        fecha = new Date(2026, 2, 15);
+        console.log("Mi cumpleaños cae el dia de la semana: " + fecha.getDay());
+        diaSemana = fecha.getDay();
+        switch (diaSemana) {
+            case 0:
+                console.log("Domingo");
+                break;
+            case 1:
+                console.log("Lunes");
+                break;
+            case 2:
+                console.log("Martes");
+                break;
+            case 3:
+                console.log("Miércoles");
+                break;
+            case 4:
+                console.log("Jueves");
+                break;
+            case 5:
+                console.log("Viernes");
+                break;
+            case 6:
+                console.log("Sábado");
+                break;
+        }
+    </script>
+</body>
+
+</html>
