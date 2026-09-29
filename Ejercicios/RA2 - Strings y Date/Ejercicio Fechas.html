@@ -176,34 +176,127 @@
     function fecha_01() {
       console.log("Holaa")
       fechaString = document.getElementById("fecha").value
-      console.log("Fecha: " + fechaString)
-      arrayFecha = fechaString.split("-")
-      dia = arrayFecha[2]
-      mes = arrayFecha[1]
-      año = arrayFecha[0]
-      /*
-      console.log("Dia: "+dia)
-      console.log("Mes: "+mes)
-      console.log("Año: "+año)
-      */
-      fecha = new Date(año, mes - 1, dia)
+      fecha = new Date(fechaString)
+      console.log(fecha)
+      if (isNaN(fecha)) {
+        alert("Elige una fecha!")
+      }
       ahora = new Date()
+      ahora.setHours(0, 0, 0, 0)
 
       if (fecha < ahora) {
         dias = Math.floor((ahora.getTime() - fecha.getTime()) / (24 * 60 * 60 * 1000));
-        console.log("Dias faltan: " + dias)
+        console.log("Han pasado: " + dias + " dias")
       } else {
-        if (fecha == ahora) {
-          console.log("Es hoy, es hoy!")
-        } else {
           dias = Math.floor((fecha.getTime() - ahora.getTime()) / (24 * 60 * 60 * 1000));
-          console.log("Dias Pasaron: " + dias)
-        }
+          console.log("Faltan : " + dias + " dias")
       }
     }
     function fecha_02() {
+      dia = document.getElementById("dia").value
+      mes = document.getElementById("mes").value
+      año = document.getElementById("anio").value
+
+      if (dia == "") {
+        console.log("Falta el dia")
+        return;
+      }
+
+
+      if (mes == "") {
+        console.log("Falta el mes")
+        return;
+      }
+
+      if (año == "") {
+        console.log("Falta el año")
+        return;
+      }
+
+      dia = Number(dia)
+      mes = Number(mes)
+      año = Number(año)
+
+      if (isNaN(dia) || isNaN(mes) || isNaN(año)) {
+        console.log("El dia, el mes o el año no son números")
+        return
+      }
+
+      console.log(`dia: ${dia} -- mes: ${mes} -- año; ${año}`)
+
+      if (dia < 1 || dia > 31) {
+        console.log("Dia incorrecto")
+        return
+      }
+
+      if (mes < 1 || mes > 12) {
+        console.log("mes incorrecto")
+        return
+      }
+
+      switch (mes) {
+        case 1:
+        case 3:
+        case 4:
+        case 7:
+        case 8:
+        case 10:
+        case 12:
+          console.log("31 dias")
+          if (dia > 31 || dia < 1) {
+            console.log(`Dia incorrecto(${dia}): 1-31 dias`)
+            return
+          }
+          break;
+        case 4:
+        case 5:
+        case 6:
+        case 9:
+        case 11:
+          console.log("30 dias")
+          if (dia > 30 || dia < 1) {
+            console.log(`Dia incorrecto(${dia}): 1-30 dias`)
+            return
+          }
+          break;
+        case 2:
+          console.log("29 dias")
+          if (dia > 30 || dia < 1) {
+            console.log(`Dia incorrecto(${dia}): 1-30 dias`)
+            return
+          }
+          break;
+        default:
+          console.log("Ningun mes")
+      }
+
+      fechaNac = new Date(año, mes - 1, dia)
+      ahora = new Date()
+
+      edad = Math.floor((ahora.getTime() - fechaNac.getTime()) / (365.25 * 24 * 60 * 60 * 1000));
+      console.log(edad)
+      if (edad < 0) {
+        alert("Aun no has nacido! jaja")
+      } else {
+        alert(`Tienes ${edad} años`)
+      }
     }
     function fecha_03() {
+      mesAño = document.getElementById("mesAnio").value
+      arrayMesanio = mesAño.split("/")
+      fechaAlta = new Date(arrayMesanio[1], arrayMesanio[0] - 1)
+      if (isNaN(fechaAlta)) {
+        console.log("Fecha no valida")
+        return;
+      }
+      console.log(`Fecha de alta: ${fechaAlta}`)
+      ahora = new Date()
+      trienios = Math.floor((ahora.getTime() - fechaAlta.getTime()) / (3 * 365.25 * 24 * 60 * 60 * 1000));
+      if (trienios < 0) {
+        console.log("Aun no empiezas a trbajar??")
+      } else {
+        console.log("Trienios: " + trienios)
+      }
     }
 
   </script>
