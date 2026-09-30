@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RA3 - Ejer 02</title>
+</head>
+
+<body>
+    <button onclick="aburridos()">ME ABURRO</button>
+    <button onclick="stop()">STOP</button>
+    <script>
+        var a;
+        function aburridos() {
+            // ventana = window.open("", "_blank", "width=1000,height=700,top=100,left=100")
+            ventana = window.open("", "_blank", "width=1000,height=700,top=100,left=100")
+            ventana.document.write("Yo si que me aburro")
+            setTimeout(() => {
+                ventana.document.write("<img src='imagenes/aburrimiento.jpg'>")
+            }, 1000);
+            a = setInterval(mover, 1000)
+
+        }
+
+        function stop() {
+            clearInterval(a)
+        }
+
+        function mover() {
+            ventana.moveBy(10, 10); // Mueve la ventana 10px a la derecha y 10px hacia abajo desde donde esté
+        }
+
+
+    </script>
+</body>
+
+</html>
