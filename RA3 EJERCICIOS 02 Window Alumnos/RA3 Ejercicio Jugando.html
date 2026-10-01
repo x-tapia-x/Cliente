@@ -24,9 +24,7 @@
 			visibility: hidden;
 		}
 	</style>
-	<script type="text/javascript">
-		var imagenes = new Array('F1.JPG', 'F2.JPG', 'F3.JPG', 'F4.JPG', 'F5.JPG', 'F6.JPG', 'F7.JPG', 'F8.JPG');
-	</script>
+
 </head>
 
 <body>
@@ -36,11 +34,40 @@
 			Bienvenido a nuestra web, puedes jugar y divertirte
 		</fieldset>
 		<div id="div1">
-			<img id="img1">
+			<img id="img1" onclick="elegida()">
 			<br><br>
 			<input type="button" id="boton" value="Entrar a Jugar">
 		</div>
 	</div>
+	<script type="text/javascript">
+		var imagenes = new Array('F1.JPG', 'F2.JPG', 'F3.JPG', 'F4.JPG', 'F5.JPG', 'F6.JPG', 'F7.JPG', 'F8.JPG');
+		var ultimaImagen = "";
+
+		a = setInterval(() => {
+			mostrarImagen()
+		}, 1000);
+
+		function mostrarImagen() {
+			alea = Math.floor(Math.random() * 8)
+			console.log(`Aleatorio: ${alea}`)
+			img = document.getElementById("img1")
+			aleaImg = imagenes[alea]
+			console.log("Imagen actual: " + aleaImg)
+
+			if (ultimaImagen == aleaImg) {
+				console.log("Ultima imagen: " + ultimaImagen)
+				mostrarImagen()
+				return
+			}
+			ultimaImagen = aleaImg
+			img.src = `imagenes/${aleaImg}`;
+		}
+		function elegida() {
+			clearInterval(a)
+			btn = document.getElementById("boton")
+			btn.style.visibility = "visible"
+		}
+	</script>
 
 </body>
 
