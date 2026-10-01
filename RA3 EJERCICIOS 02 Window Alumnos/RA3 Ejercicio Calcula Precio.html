@@ -37,7 +37,22 @@
                 return;
             }
             console.log("Numero correcto")
-            alert()
+            if (confirm("¿Confirmas que quieres que contactemos con usted?")) {
+                // El usuario hizo clic en "Aceptar"
+                ventana = window.open("", "_blank", "width=300,height=70,top=100,left=100")
+                ventana.document.write("Nos pondremos en contacto contigo")
+                setTimeout(() => {
+                    ventana.close()
+                }, 5000);
+            } else {
+                // El usuario hizo clic en "Cancelar" o cerró la ventana
+                alert("Te esperamos en otra ocasion")
+                ventana = window.open("", "_blank", "width=500,height=100,top=100,left=100")
+
+                ventana.document.write(`    <a href="www.acierto.com">Acierto</a>
+    <a href="www.santalucia.es">santalucia</a>
+`)
+            }
         }
 
     </script>
