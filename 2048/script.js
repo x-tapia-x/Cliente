@@ -1,5 +1,5 @@
-// numeros = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048]
-aparecen = [2,2,2,2,2,2,2,2,4]
+/* // numeros = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048]
+aparecen = [2, 2, 2, 2, 2, 2, 2, 2, 4]
 
 matriz = Array.from({ length: 4 }, () => Array(4).fill(0));
 posExepciones = []
@@ -10,6 +10,46 @@ ponerAleatorio(matriz)
 matrizAHTML(matriz)
 console.log(matriz)
 
+
+
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "ArrowUp") {
+        console.log("Arriba");
+        // SUBIR
+        for (f = 0; f < 3; f++) {
+            for (c = 0; c < 4; c++) {
+                numActual = matriz[f][c]
+                console.log(`(${f},${c}): ${matriz[f][c]}`)
+                siguiente = matriz[f + 1][c]
+                if (numActual == 0) {
+                    matriz[f][c] = siguiente
+                    matriz[f + 1][c] = 0
+                } else {
+                    if (numActual == siguiente) {
+                        matriz[f][c] = numActual * 2
+                        matriz[f + 1][c] = 0
+                    }
+                }
+            }
+        }
+        matrizAHTML(matriz)
+        console.log(matriz)
+    }
+
+    if (event.key === "ArrowDown") {
+        console.log("Abajo");
+    }
+
+    if (event.key === "ArrowLeft") {
+        console.log("Izquierda");
+    }
+
+    if (event.key === "ArrowRight") {
+        console.log("Derecha");
+    }
+
+});
 
 function matrizAHTML(matriz) {
     html = ``
@@ -68,14 +108,14 @@ function ponerAleatorio(matriz) {
             posAlea = Math.floor(Math.random() * 15);
         }
         posExepciones.push(posAlea)
-        console.log("No poner en: "+posExepciones)
+        console.log("No poner en: " + posExepciones)
         // console.log("Posicion aleatoria: " + posAlea)
         f = Math.floor(posAlea / 4);
         c = posAlea % 4
 
         // generar el numero aleatoriamente
         posNum = Math.floor(Math.random() * aparecen.length);
-        console.log("Posicicon num: "+posNum)
+        console.log("Posicicon num: " + posNum)
         num = aparecen[posNum]
         matriz[f][c] = num
 
@@ -95,3 +135,14 @@ function contarCerosEnMatriz(matriz) {
     }
     return contador
 }
+
+function mover(matriz, avanceF, avanceC) {
+    avanceF = 1
+    avanceC = 0
+    for (f = 0; f < 4; f++) {
+
+    }
+
+
+
+}*/
