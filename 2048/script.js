@@ -9,7 +9,7 @@ console.log(matriz)
 ponerAleatorio(matriz)
 console.log(matriz)
 console.log(miHashMap)
-
+const esperar = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
 function ponerAleatorio(matriz) {
     ceros = contarCerosEnMatriz(matriz)
@@ -94,8 +94,18 @@ function agregarEnHTML(f, c, num) {
 */
 }
 
-function moverCasilla() {
+function moverCasilla(f, c, fs, cs) {
+    const casilla = document.querySelector(`.position-${fs}-${c}`);
 
+    if (casilla) {
+        const rect = casilla.getBoundingClientRect();
+        console.log('Top:', rect.top);   // Distancia desde la parte superior de la pantalla
+        console.log('Right:', rect.right); // Distancia desde el borde izquierdo de la pantalla hasta el borde derecho del elemento
+        const distancia = (106.25 + 15) * (fs - 1) - (106.25 + 15) * (f - 1);
+        casilla.style.transform = `translateY(-${distancia}px)`;
+    } else {
+        console.log("No se ha encontrado la casilla !!!!!")
+    }
 }
 
 function añadirValorCasilla(f, c, num) {
@@ -104,22 +114,70 @@ function añadirValorCasilla(f, c, num) {
     console.dir(casilla)
     // 2. Si NO existe (es null), lo creamos y lo añadimos al DOM
     if (!casilla) {
-        console.log("CASILLA NO ENCONTRADA - A CREARLA")
+        console.log(`CASILLA NO ENCONTRADA - A CREARLA - AÑADIDA (${f},${c})`)
         casilla = document.createElement('div');
 
-        clasesCasilla=""
+        clasesCasilla = ""
         // Le asignamos sus clases
-        if(num==0){
-            clasesCasilla = `casilla position-${f}-${c}`; 
+        if (num == 0) {
+            clasesCasilla = `casilla position-${f}-${c}`;
+            console.log(`No se que pasa en esta casilla (${f}-${c})`)
         } else {
-            clasesCasilla = `casilla position-${f}-${c} num-${num}`; 
+            console.log(`En la casilla (${f}-${c}) se añade el: ${num}`)
+            clasesCasilla = `casilla position-${f}-${c} num-${num}`;
         }
         casilla.className = clasesCasilla;
+        casilla.textContent = num
 
         // Lo añadimos al contenedor padre (ej. el contenedor contenedor .row o tablero)
         const tablero = document.querySelector('#nums-container'); // O el padre que corresponda
         tablero.appendChild(casilla);
+    } else {
+        console.log("SI EXISTE - NO HACE FALTA AÑADIRLA")
+        clasesCasilla = `position-${f}-${c} num-${num}`;
+        casilla.className = `casilla ${clasesCasilla}`;
+        casilla.textContent = num;
     }
+}
+
+function eliminarValorCasilla(f, c) {
+    const casilla = document.querySelector(`.position-${f}-${c}`);
+
+    if (casilla) {
+        console.dir(casilla)
+        casilla.remove(); // Elimina el elemento directamente del tablero / DOM
+        console.log(`Eliminada (${f},${c})`)
+    }
+}
+
+async function ceroNumero(f, c, num, fs, cs, numSiguiente) {
+    console.log("Hay cero y encontramos uno que no es CERO, desplazamos")
+    miHashMap.set(`position-${f}-${c}`, numSiguiente)
+    miHashMap.set(`position-${fs}-${c}`, 0)
+    moverCasilla(f, c, fs)
+    await esperar(400);
+    añadirValorCasilla(f, c, numSiguiente)
+    casilla.textContent = numSiguiente
+    console.log("Cambio aplicado: ")
+    eliminarValorCasilla(fs, c, num)
+    console.log(`VOLVEMOS A COMPROBAR AQUI (${f})`)
+}
+
+async function numerosIguales(f, c, num, fs, cs,) {
+    console.log("Son iguales")
+    miHashMap.set(`position-${f}-${c}`, num * 2)
+    miHashMap.set(`position-${fs}-${c}`, 0)
+    casilla = document.getElementsByClassName(`position-${f}-${c}`)
+    console.dir(casilla)
+    casilla.textContent = num * 2
+    moverCasilla(f, c, fs)
+    await esperar(400);
+    añadirValorCasilla(f, c, num * 2)
+    casilla = document.getElementsByClassName(`position-${fs}-${c}`)
+    console.dir(casilla)
+    casilla.textContent = 0
+    eliminarValorCasilla(fs, c)
+    console.log(`TODO APLICADO IGUALES ${f}-${c}`)
 }
 
 document.addEventListener("keydown", function (event) {
@@ -136,36 +194,25 @@ document.addEventListener("keydown", function (event) {
                     console.log(`Siguiente (${fs},${c}): ${numSiguiente}`)
                     if (num == 0) {
                         if (numSiguiente != 0) {
-                            console.log("Hay cero y encotramos otro")
-                            miHashMap.set(`position-${f}-${c}`, numSiguiente)
-                            miHashMap.set(`position-${fs}-${c}`, 0)
-                            añadirValorCasilla(f, c, numSiguiente)
-                            casilla.textContent = numSiguiente
-                            console.log("Cambio aplicado: ")
-                            console.dir(casilla)
-                            añadirValorCasilla(fs,c)
-                            console.log("Cambio aplicado a 0 : ")
-                            console.dir(casilla)
+                            ceroNumero(f, c, num, fs, "", numSiguiente)
+                            f = 0;
                             break;
                         } else {
                             console.log("Son 0 ambos, NO mover")
                         }
                     } else {
                         if (num == numSiguiente) {
-                            console.log("Son iguales")
-                            miHashMap.set(`position-${f}-${c}`, num * 2)
-                            miHashMap.set(`position-${fs}-${c}`, 0)
-                            casilla = document.getElementsByClassName(`position-${f}-${c}`)
-                            console.dir(casilla)
-                            casilla.textContent = num * 2
-                            casilla = document.getElementsByClassName(`position-${fs}-${c}`)
-                            console.dir(casilla)
-                            casilla.textContent = 0
+                            numerosIguales(f, c, num, fs, "")
                             break;
                         } else {
                             if (num != numSiguiente) {
-                                console.log("Encontrado numero diferente de 0 y el actual. TERMINAMOS")
-                                break;
+                                if (numSiguiente == 0) {
+                                    console.log("ENCONTRADO, numero diferente del actual pero es 0, CONTINUAMOS")
+                                } else {
+                                    console.log("Encontrado numero diferente de 0 y el actual. TERMINAMOS")
+                                    break;
+
+                                }
                             } else {
                                 console.log("Que pasa aqui????? 2")
                             }
