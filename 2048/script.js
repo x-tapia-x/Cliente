@@ -1,13 +1,183 @@
-/* // numeros = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048]
 aparecen = [2, 2, 2, 2, 2, 2, 2, 2, 4]
-
 matriz = Array.from({ length: 4 }, () => Array(4).fill(0));
 posExepciones = []
+const miHashMap = new Map();
+crearHashMap()
+console.log(miHashMap)
+
 console.log(matriz)
 ponerAleatorio(matriz)
+console.log(matriz)
+console.log(miHashMap)
 
+
+function ponerAleatorio(matriz) {
+    ceros = contarCerosEnMatriz(matriz)
+    veces = ceros >= 2 ? 2 : 1;
+    // Si hay 2 o más ceros → 2 veces. Si hay menos de 2 → 1 vez. 
+
+    while (veces > 0) {
+        veces--
+        posAlea = Math.floor(Math.random() * 15);
+        while (posExepciones.includes(posAlea)) {
+            // console.log("mal! intentamos otra vez "+posAlea)
+            posAlea = Math.floor(Math.random() * 15);
+        }
+        posExepciones.push(posAlea)
+        console.log("No poner en: " + posExepciones)
+        // console.log("Posicion aleatoria: " + posAlea)
+        f = Math.floor(posAlea / 4);
+        c = posAlea % 4
+
+        // generar el numero aleatoriamente
+        posNum = Math.floor(Math.random() * aparecen.length);
+        console.log("Posicicon num: " + posNum)
+        num = aparecen[posNum]
+        matriz[f][c] = num
+        agregarEnHTML(f, c, num)
+
+        console.log(`Agregado en (${f},${c}): ${num}`)
+    }
+}
+
+function contarCerosEnMatriz(matriz) {
+    // Cuenta los ceros que hay en la matriz
+    let contador = 0;
+    for (let i = 0; i < matriz.length; i++) {
+        for (let j = 0; j < matriz[i].length; j++) {
+            if (matriz[i][j] === 0) {
+                contador++;
+            }
+        }
+    }
+    return contador
+}
+
+function crearHashMap() {
+    for (f = 1; f <= 4; f++) {
+        for (c = 1; c <= 4; c++) {
+            miHashMap.set(`position-${f}-${c}`, 0)
+        }
+    }
+}
+
+function agregarEnHTML(f, c, num) {
+    if (num == 0) return
+    contenedor = document.getElementById("nums-container")
+    f += 1
+    c += 1
+    posCelda = ((f - 1) * 3) + (c % 3)
+    console.log(posCelda)
+
+    miHashMap.set(`position-${f}-${c}`, num)
+
+    contenedor.innerHTML = contenedor.innerHTML + `<div class="casilla position-${f}-${c} num-${num}">${num}</div>`
+
+    /*
+    // 1. Seleccionamos el elemento (por ejemplo, la primera casilla)
+    const casilla = document.querySelector('.gird-casilla');
+
+    // 2. Obtenemos su rectángulo de delimitación
+    const rect = casilla.getBoundingClientRect();
+
+    // 3. Leemos el ancho y el alto
+    console.log(`Ancho: ${rect.width}px`);
+    console.log(`Alto: ${rect.height}px`);
+    
+    x = rect.width;
+    y = rect.height;
+
+    casilla.style.top = '20px';
+    casilla.style.left = '50px';
+    casilla.style.right = 'auto';  // Para sobrescribir si había un valor previo
+    casilla.style.bottom = '10px';
+*/
+}
+
+function moverCasilla() {
+
+}
+
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "ArrowUp") {
+        console.log("Arriba");
+        console.log(miHashMap)
+        for (c = 1; c <= 4; c++) {
+            for (f = 1; f <= 4; f++) {
+                num = miHashMap.get(`position-${f}-${c}`)
+                console.log(`(${f},${c}): ${num}`)
+                for (fs = f + 1; fs <= 4; fs++) {
+                    numSiguiente = miHashMap.get(`position-${fs}-${c}`)
+                    console.log(`Siguiente (${fs},${c}): ${numSiguiente}`)
+                    if (num == 0) {
+                        if (numSiguiente != 0) {
+                            console.log("Hay cero y encotramos otro")
+                            miHashMap.set(`position-${f}-${c}`, numSiguiente)
+                            miHashMap.set(`position-${fs}-${c}`, 0)
+                            casilla = document.getElementsByClassName(`position-${f}-${c}`)
+                            console.dir(casilla)
+                            casilla.textContent = numSiguiente
+                            console.log("Cambio aplicado: ")
+                            console.dir(casilla)
+                            casilla = document.getElementsByClassName(`position-${fs}-${c}`)
+                            console.dir(casilla)
+                            casilla.textContent = 0
+                            console.log("Cambio aplicado a 0 : ")
+                            console.dir(casilla)
+                            break;
+                        } else {
+                            console.log("Son 0 ambos, NO mover")
+                        }
+                    } else {
+                        if (num == numSiguiente) {
+                            console.log("Son iguales")
+                            miHashMap.set(`position-${f}-${c}`, num * 2)
+                            miHashMap.set(`position-${fs}-${c}`, 0)
+                            casilla = document.getElementsByClassName(`position-${f}-${c}`)
+                            console.dir(casilla)
+                            casilla.textContent = num * 2
+                            casilla = document.getElementsByClassName(`position-${fs}-${c}`)
+                            console.dir(casilla)
+                            casilla.textContent = 0
+                            break;
+                        } else {
+                            if(num != numSiguiente){
+                                console.log("Encontrado numero diferente de 0 y el actual. TERMINAMOS")
+                                break;
+                            } else {
+                                console.log("Que pasa aqui????? 2")
+                            }
+                        }
+                    }
+                }
+            }
+
+        }
+
+    }
+
+    if (event.key === "ArrowDown") {
+        console.log("Abajo");
+    }
+
+    if (event.key === "ArrowLeft") {
+        console.log("Izquierda");
+    }
+
+    if (event.key === "ArrowRight") {
+        console.log("Derecha");
+    }
+
+});
+
+
+
+/* // numeros = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048]
 
 matrizAHTML(matriz)
+
+
 console.log(matriz)
 
 
@@ -94,47 +264,6 @@ function HTMLAMatriz(matriz) {
 
 
 
-
-function ponerAleatorio(matriz) {
-    ceros = contarCerosEnMatriz(matriz)
-    veces = ceros >= 2 ? 2 : 1;
-    // Si hay 2 o más ceros → 2 veces. Si hay menos de 2 → 1 vez. 
-
-    while (veces > 0) {
-        veces--
-        posAlea = Math.floor(Math.random() * 15);
-        while (posExepciones.includes(posAlea)) {
-            // console.log("mal! intentamos otra vez "+posAlea)
-            posAlea = Math.floor(Math.random() * 15);
-        }
-        posExepciones.push(posAlea)
-        console.log("No poner en: " + posExepciones)
-        // console.log("Posicion aleatoria: " + posAlea)
-        f = Math.floor(posAlea / 4);
-        c = posAlea % 4
-
-        // generar el numero aleatoriamente
-        posNum = Math.floor(Math.random() * aparecen.length);
-        console.log("Posicicon num: " + posNum)
-        num = aparecen[posNum]
-        matriz[f][c] = num
-
-        console.log(`Agregado en (${f},${c}): ${num}`)
-    }
-}
-
-function contarCerosEnMatriz(matriz) {
-    // Cuenta los ceros que hay en la matriz
-    let contador = 0;
-    for (let i = 0; i < matriz.length; i++) {
-        for (let j = 0; j < matriz[i].length; j++) {
-            if (matriz[i][j] === 0) {
-                contador++;
-            }
-        }
-    }
-    return contador
-}
 
 function mover(matriz, avanceF, avanceC) {
     avanceF = 1

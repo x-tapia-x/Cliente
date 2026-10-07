@@ -36,7 +36,7 @@
 		<div id="div1">
 			<img id="img1" onclick="elegida()">
 			<br><br>
-			<input type="button" id="boton" value="Entrar a Jugar">
+			<input type="button" id="boton" value="Entrar a Jugar" onclick="jugar()">
 		</div>
 	</div>
 	<script type="text/javascript">
@@ -66,6 +66,9 @@
 			clearInterval(a)
 			btn = document.getElementById("boton")
 			btn.style.visibility = "visible"
+		}
+		function jugar(){
+			console.log("Jugando...")
 		}
 	</script>
 
