@@ -98,6 +98,30 @@ function moverCasilla() {
 
 }
 
+function añadirValorCasilla(f, c, num) {
+    casilla = document.querySelector(`.position-${f}-${c}`)
+
+    console.dir(casilla)
+    // 2. Si NO existe (es null), lo creamos y lo añadimos al DOM
+    if (!casilla) {
+        console.log("CASILLA NO ENCONTRADA - A CREARLA")
+        casilla = document.createElement('div');
+
+        clasesCasilla=""
+        // Le asignamos sus clases
+        if(num==0){
+            clasesCasilla = `casilla position-${f}-${c}`; 
+        } else {
+            clasesCasilla = `casilla position-${f}-${c} num-${num}`; 
+        }
+        casilla.className = clasesCasilla;
+
+        // Lo añadimos al contenedor padre (ej. el contenedor contenedor .row o tablero)
+        const tablero = document.querySelector('#nums-container'); // O el padre que corresponda
+        tablero.appendChild(casilla);
+    }
+}
+
 document.addEventListener("keydown", function (event) {
 
     if (event.key === "ArrowUp") {
@@ -115,14 +139,11 @@ document.addEventListener("keydown", function (event) {
                             console.log("Hay cero y encotramos otro")
                             miHashMap.set(`position-${f}-${c}`, numSiguiente)
                             miHashMap.set(`position-${fs}-${c}`, 0)
-                            casilla = document.getElementsByClassName(`position-${f}-${c}`)
-                            console.dir(casilla)
+                            añadirValorCasilla(f, c, numSiguiente)
                             casilla.textContent = numSiguiente
                             console.log("Cambio aplicado: ")
                             console.dir(casilla)
-                            casilla = document.getElementsByClassName(`position-${fs}-${c}`)
-                            console.dir(casilla)
-                            casilla.textContent = 0
+                            añadirValorCasilla(fs,c)
                             console.log("Cambio aplicado a 0 : ")
                             console.dir(casilla)
                             break;
@@ -142,7 +163,7 @@ document.addEventListener("keydown", function (event) {
                             casilla.textContent = 0
                             break;
                         } else {
-                            if(num != numSiguiente){
+                            if (num != numSiguiente) {
                                 console.log("Encontrado numero diferente de 0 y el actual. TERMINAMOS")
                                 break;
                             } else {
