@@ -110,7 +110,6 @@ function moverCasilla(f, c, fs, cs) {
 
 function añadirValorCasilla(f, c, num) {
     casilla = document.querySelector(`.position-${f}-${c}`)
-
     console.dir(casilla)
     // 2. Si NO existe (es null), lo creamos y lo añadimos al DOM
     if (!casilla) {
@@ -153,6 +152,8 @@ function eliminarValorCasilla(f, c) {
 }
 
 function ceroNumero(f, c, num, fs, cs, numSiguiente) {
+    matriz[f][c] = numSiguiente
+    matriz[fs][c] = 0
     console.log("Hay cero y encontramos uno que no es CERO, desplazamos")
     miHashMap.set(`position-${f}-${c}`, numSiguiente)
     miHashMap.set(`position-${fs}-${c}`, 0)
@@ -179,6 +180,7 @@ function ceroNumero(f, c, num, fs, cs, numSiguiente) {
         if (animacionesPendientes === 0) {
             console.log("2. No hay animaciones ponemos los aleatorios")
             ponerAleatorio(matriz);
+            console.log(matriz)
         } else {
             console.log(`2. HAY ${animacionesPendientes} ANIMACIONES PENDIENTES, ESPERAMOS`)
         }
@@ -186,6 +188,8 @@ function ceroNumero(f, c, num, fs, cs, numSiguiente) {
 }
 
 function numerosIguales(f, c, num, fs, cs,) {
+    matriz[f][c]=num*2
+    matriz[f][c]=0
     console.log("Son iguales")
     miHashMap.set(`position-${f}-${c}`, num * 2)
     miHashMap.set(`position-${fs}-${c}`, 0)
@@ -219,7 +223,8 @@ function numerosIguales(f, c, num, fs, cs,) {
         if (animacionesPendientes === 0) {
             console.log("1. No hay animaciones ponemos los aleatorios")
             ponerAleatorio(matriz);
-        }else {
+            console.log(matriz)
+        } else {
             console.log(`1. HAY ${animacionesPendientes} ANIMACIONES PENDIENTES, ESPERAMOS`)
         }
     });
@@ -271,8 +276,8 @@ document.addEventListener("keydown", function (event) {
         console.log(`AL FINAL QUEDAN ${animacionesPendientes} animaciones pendientes`)
         if (animacionesPendientes === 0) {
             ponerAleatorio(matriz);
+            console.log(matriz)
         }
-
     }
 
     if (event.key === "ArrowDown") {
