@@ -9,7 +9,7 @@ console.log(matriz)
 ponerAleatorio(matriz)
 console.log(matriz)
 console.log(miHashMap)
-const esperar = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
 
 function ponerAleatorio(matriz) {
     ceros = contarCerosEnMatriz(matriz)
@@ -147,39 +147,85 @@ function eliminarValorCasilla(f, c) {
         console.dir(casilla)
         casilla.remove(); // Elimina el elemento directamente del tablero / DOM
         console.log(`Eliminada (${f},${c})`)
+    } else {
+        console.log(`No hay casilla (${f},${c}) para eliminar`)
     }
 }
 
-async function ceroNumero(f, c, num, fs, cs, numSiguiente) {
+function ceroNumero(f, c, num, fs, cs, numSiguiente) {
     console.log("Hay cero y encontramos uno que no es CERO, desplazamos")
     miHashMap.set(`position-${f}-${c}`, numSiguiente)
     miHashMap.set(`position-${fs}-${c}`, 0)
+    casilla = document.querySelector(`.position-${fs}-${c}`)
     moverCasilla(f, c, fs)
-    await esperar(400);
-    añadirValorCasilla(f, c, numSiguiente)
-    casilla.textContent = numSiguiente
-    console.log("Cambio aplicado: ")
-    eliminarValorCasilla(fs, c, num)
-    console.log(`VOLVEMOS A COMPROBAR AQUI (${f})`)
+    // Hay una animación pendiente
+    animacionesPendientes++;
+    console.log(` 2. AUMENTAMOS las animaciones Pendientes (${animacionesPendientes})`)
+    casilla.addEventListener("transitionend", function terminar() {
+        // Evitamos que el evento se vuelva a ejecutar
+        casilla.removeEventListener(
+            "transitionend",
+            moverCasilla
+        );
+        // espera 400ms necesario para que termine de realizarse la animacion de movimiento para ejecutar lo siguiente
+        añadirValorCasilla(f, c, numSiguiente)
+        casilla.textContent = numSiguiente
+        console.log("Cambio aplicado: ")
+        eliminarValorCasilla(fs, c, num)
+        console.log(`VOLVEMOS A COMPROBAR AQUI (${f})`)
+        // Terminó esta animación
+        animacionesPendientes--;
+        console.log(` 2. Se termino la animacion pendiente (${animacionesPendientes})`)
+        if (animacionesPendientes === 0) {
+            console.log("2. No hay animaciones ponemos los aleatorios")
+            ponerAleatorio(matriz);
+        } else {
+            console.log(`2. HAY ${animacionesPendientes} ANIMACIONES PENDIENTES, ESPERAMOS`)
+        }
+    });
 }
 
-async function numerosIguales(f, c, num, fs, cs,) {
+function numerosIguales(f, c, num, fs, cs,) {
     console.log("Son iguales")
     miHashMap.set(`position-${f}-${c}`, num * 2)
     miHashMap.set(`position-${fs}-${c}`, 0)
-    casilla = document.getElementsByClassName(`position-${f}-${c}`)
+    casilla = document.querySelector(`.position-${f}-${c}`)
     console.dir(casilla)
     casilla.textContent = num * 2
+    casillaSiguiente = document.querySelector(`.position-${fs}-${c}`)
     moverCasilla(f, c, fs)
-    await esperar(400);
-    añadirValorCasilla(f, c, num * 2)
-    casilla = document.getElementsByClassName(`position-${fs}-${c}`)
-    console.dir(casilla)
-    casilla.textContent = 0
-    eliminarValorCasilla(fs, c)
-    console.log(`TODO APLICADO IGUALES ${f}-${c}`)
+
+    // Hay una animación pendiente
+    animacionesPendientes++;
+    console.log(` 1. AUMENTAMOS las animaciones Pendietes (${animacionesPendientes})`)
+
+    casillaSiguiente.addEventListener("transitionend", function terminar() {
+        // Evitamos que el evento se vuelva a ejecutar
+        casillaSiguiente.removeEventListener(
+            "transitionend",
+            moverCasilla
+        );
+        // espera 400ms necesario para que termine de realizarse la animacion de movimiento para ejecutar lo siguiente
+        añadirValorCasilla(f, c, num * 2)
+        console.dir(casillaSiguiente)
+        casillaSiguiente.textContent = 0
+        eliminarValorCasilla(fs, c)
+        console.log(`TODO APLICADO IGUALES ${f}-${c}`)
+
+        // Terminó esta animación
+        animacionesPendientes--;
+
+        console.log(` 1. Se termino la animacion pendiente (${animacionesPendientes})`)
+        if (animacionesPendientes === 0) {
+            console.log("1. No hay animaciones ponemos los aleatorios")
+            ponerAleatorio(matriz);
+        }else {
+            console.log(`1. HAY ${animacionesPendientes} ANIMACIONES PENDIENTES, ESPERAMOS`)
+        }
+    });
 }
 
+let animacionesPendientes = 0;
 document.addEventListener("keydown", function (event) {
 
     if (event.key === "ArrowUp") {
@@ -222,6 +268,10 @@ document.addEventListener("keydown", function (event) {
             }
 
         }
+        console.log(`AL FINAL QUEDAN ${animacionesPendientes} animaciones pendientes`)
+        if (animacionesPendientes === 0) {
+            ponerAleatorio(matriz);
+        }
 
     }
 
@@ -238,108 +288,3 @@ document.addEventListener("keydown", function (event) {
     }
 
 });
-
-
-
-/* // numeros = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048]
-
-matrizAHTML(matriz)
-
-
-console.log(matriz)
-
-
-
-document.addEventListener("keydown", function (event) {
-
-    if (event.key === "ArrowUp") {
-        console.log("Arriba");
-        // SUBIR
-        for (f = 0; f < 3; f++) {
-            for (c = 0; c < 4; c++) {
-                numActual = matriz[f][c]
-                console.log(`(${f},${c}): ${matriz[f][c]}`)
-                siguiente = matriz[f + 1][c]
-                if (numActual == 0) {
-                    matriz[f][c] = siguiente
-                    matriz[f + 1][c] = 0
-                } else {
-                    if (numActual == siguiente) {
-                        matriz[f][c] = numActual * 2
-                        matriz[f + 1][c] = 0
-                    }
-                }
-            }
-        }
-        matrizAHTML(matriz)
-        console.log(matriz)
-    }
-
-    if (event.key === "ArrowDown") {
-        console.log("Abajo");
-    }
-
-    if (event.key === "ArrowLeft") {
-        console.log("Izquierda");
-    }
-
-    if (event.key === "ArrowRight") {
-        console.log("Derecha");
-    }
-
-});
-
-function matrizAHTML(matriz) {
-    html = ``
-    for (i = 0; i < 4; i++) {
-        html += `<div class="row">`
-        for (j = 0; j < 4; j++) {
-            num = matriz[i][j]
-            claseNum = ''
-            if (num == 0) {
-                num = ''
-            } else {
-                claseNum = `num-${num}`
-            }
-            html += `<div class="casilla ${claseNum}">${num}</div>`
-        }
-        html += `</div>`
-    }
-    document.getElementById("game-container").innerHTML = html
-
-}
-
-function HTMLAMatriz(matriz) {
-    contendor = document.getElementById("game-container")
-    console.log(contendor)
-    console.dir(contendor)
-    filas = contendor.querySelectorAll(".row")
-    console.log(filas)
-    console.dir(filas)
-    f = 0;
-    filas.forEach(fila => {
-        c = 0;
-        casillas = fila.querySelectorAll(".casilla")
-        console.log(casillas)
-        console.dir(casillas)
-        casillas.forEach(casilla => {
-            contenido = casilla.textContent
-            matriz[f][c++] = contenido == '' ? 0 : contenido
-        });
-        f++;
-    });
-}
-
-
-
-
-function mover(matriz, avanceF, avanceC) {
-    avanceF = 1
-    avanceC = 0
-    for (f = 0; f < 4; f++) {
-
-    }
-
-
-
-}*/
