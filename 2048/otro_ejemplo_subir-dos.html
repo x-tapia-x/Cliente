@@ -1,0 +1,215 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Varias fichas</title>
+
+    <style>
+        .tablero {
+            display: grid;
+            grid-template-columns: repeat(4, 100px);
+            grid-template-rows: repeat(4, 100px);
+            gap: 10px;
+        }
+
+        .casilla {
+            background-color: #ccc;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .ficha {
+            position: absolute;
+
+            width: 100%;
+            height: 100%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 8px;
+
+            font-size: 30px;
+            font-weight: bold;
+
+            transition: transform 400ms ease;
+        }
+
+        .roja {
+            background-color: tomato;
+        }
+
+        .azul {
+            background-color: dodgerblue;
+        }
+
+        .verde {
+            background-color: lightgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="tablero">
+
+        <!-- FILA 0 -->
+        <div class="casilla" data-fila="0" data-columna="0"></div>
+        <div class="casilla" data-fila="0" data-columna="1"></div>
+        <div class="casilla" data-fila="0" data-columna="2"></div>
+        <div class="casilla" data-fila="0" data-columna="3"></div>
+
+        <!-- FILA 1 -->
+        <div class="casilla" data-fila="1" data-columna="0"></div>
+        <div class="casilla" data-fila="1" data-columna="1"></div>
+        <div class="casilla" data-fila="1" data-columna="2"></div>
+        <div class="casilla" data-fila="1" data-columna="3"></div>
+
+        <!-- FILA 2 -->
+        <div class="casilla" data-fila="2" data-columna="0"></div>
+        <div class="casilla" data-fila="2" data-columna="1"></div>
+        <div class="casilla" data-fila="2" data-columna="2"></div>
+        <div class="casilla" data-fila="2" data-columna="3"></div>
+
+        <!-- FILA 3 -->
+        <div class="casilla" data-fila="3" data-columna="0">
+            <div class="ficha roja">1</div>
+        </div>
+
+        <div class="casilla" data-fila="3" data-columna="1">
+            <div class="ficha azul">2</div>
+        </div>
+
+        <div class="casilla" data-fila="3" data-columna="2">
+            <div class="ficha verde">3</div>
+        </div>
+
+        <div class="casilla" data-fila="3" data-columna="3"></div>
+
+    </div>
+
+
+    <script>
+
+        const tablero = document.querySelector(".tablero");
+
+        /*
+         * Cada ficha tiene su propia posición.
+         */
+        const fichas = [
+            {
+                elemento: document.querySelector(".roja"),
+                fila: 3,
+                columna: 0
+            },
+            {
+                elemento: document.querySelector(".azul"),
+                fila: 3,
+                columna: 1
+            },
+            {
+                elemento: document.querySelector(".verde"),
+                fila: 3,
+                columna: 2
+            }
+        ];
+
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key !== "ArrowUp") {
+                return;
+            }
+
+
+            /*
+             * Movemos TODAS las fichas.
+             */
+            fichas.forEach(function (ficha) {
+
+                // -----------------------------
+                // 1. Calcular nueva posición
+                // -----------------------------
+
+                const nuevaFila = ficha.fila - 1;
+
+
+                // Si está arriba del todo, no hacemos nada
+                if (nuevaFila < 0) {
+                    return;
+                }
+
+
+                // -----------------------------
+                // 2. Buscar nueva casilla
+                // -----------------------------
+
+                const nuevaCasilla = tablero.querySelector(
+                    `[data-fila="${nuevaFila}"][data-columna="${ficha.columna}"]`
+                );
+
+
+                // -----------------------------
+                // 3. Animar
+                // -----------------------------
+
+                const distancia = 110;
+
+                ficha.elemento.style.transform =
+                    `translateY(-${distancia}px)`;
+
+
+                // -----------------------------
+                // 4. Esperar a que termine
+                // -----------------------------
+
+                ficha.elemento.addEventListener(
+                    "transitionend",
+                    function moverAlFinal() {
+
+                        ficha.elemento.removeEventListener(
+                            "transitionend",
+                            moverAlFinal
+                        );
+
+
+                        // -----------------------------
+                        // 5. Cambiar posición REAL
+                        // -----------------------------
+
+                        nuevaCasilla.appendChild(
+                            ficha.elemento
+                        );
+
+
+                        // -----------------------------
+                        // 6. Quitar transformación
+                        // -----------------------------
+
+                        ficha.elemento.style.transform = "none";
+
+
+                        // -----------------------------
+                        // 7. Actualizar posición lógica
+                        // -----------------------------
+
+                        ficha.fila = nuevaFila;
+
+                    }
+                );
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+```

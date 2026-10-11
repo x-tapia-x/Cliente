@@ -9,7 +9,7 @@ console.log(matriz)
 ponerAleatorio(matriz)
 console.log(matriz)
 console.log(miHashMap)
-const esperar = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
 
 function ponerAleatorio(matriz) {
     ceros = contarCerosEnMatriz(matriz)
@@ -90,7 +90,6 @@ function moverCasilla(f, c, fs, cs) {
 
 function añadirValorCasilla(f, c, num) {
     casilla = document.querySelector(`.position-${f}-${c}`)
-
     console.dir(casilla)
     // 2. Si NO existe (es null), lo creamos y lo añadimos al DOM
     if (!casilla) {
@@ -127,26 +126,54 @@ function eliminarValorCasilla(f, c) {
         console.dir(casilla)
         casilla.remove(); // Elimina el elemento directamente del tablero / DOM
         console.log(`Eliminada (${f},${c})`)
+    } else {
+        console.log(`No hay casilla (${f},${c}) para eliminar`)
     }
 }
 
-async function ceroNumero(f, c, num, fs, cs, numSiguiente) {
+function ceroNumero(f, c, num, fs, cs, numSiguiente) {
+    matriz[f][c] = numSiguiente
+    matriz[fs][c] = 0
     console.log("Hay cero y encontramos uno que no es CERO, desplazamos")
     miHashMap.set(`position-${f}-${c}`, numSiguiente)
     miHashMap.set(`position-${fs}-${c}`, 0)
+    casilla = document.querySelector(`.position-${fs}-${c}`)
     moverCasilla(f, c, fs)
-    await esperar(400);
-    añadirValorCasilla(f, c, numSiguiente)
-    casilla.textContent = numSiguiente
-    console.log("Cambio aplicado: ")
-    eliminarValorCasilla(fs, c, num)
-    console.log(`VOLVEMOS A COMPROBAR AQUI (${f})`)
+    // Hay una animación pendiente
+    animacionesPendientes++;
+    console.log(` 2. AUMENTAMOS las animaciones Pendientes (${animacionesPendientes})`)
+    casilla.addEventListener("transitionend", function terminar() {
+        // Evitamos que el evento se vuelva a ejecutar
+        casilla.removeEventListener(
+            "transitionend",
+            moverCasilla
+        );
+        // espera 400ms necesario para que termine de realizarse la animacion de movimiento para ejecutar lo siguiente
+        añadirValorCasilla(f, c, numSiguiente)
+        casilla.textContent = numSiguiente
+        console.log("Cambio aplicado: ")
+        eliminarValorCasilla(fs, c, num)
+        console.log(`VOLVEMOS A COMPROBAR AQUI (${f})`)
+        // Terminó esta animación
+        animacionesPendientes--;
+        console.log(` 2. Se termino la animacion pendiente (${animacionesPendientes})`)
+        if (animacionesPendientes === 0) {
+            console.log("2. No hay animaciones ponemos los aleatorios")
+            ponerAleatorio(matriz);
+            console.log(matriz)
+        } else {
+            console.log(`2. HAY ${animacionesPendientes} ANIMACIONES PENDIENTES, ESPERAMOS`)
+        }
+    });
 }
 
-async function numerosIguales(f, c, num, fs, cs,) {
+function numerosIguales(f, c, num, fs, cs,) {
+    matriz[f][c]=num*2
+    matriz[f][c]=0
     console.log("Son iguales")
     miHashMap.set(`position-${f}-${c}`, num * 2)
     miHashMap.set(`position-${fs}-${c}`, 0)
+<<<<<<< HEAD
     casilla = document.querySelector(`position-${f}-${c}`)
     console.dir(casilla)
     moverCasilla(f, c, fs)
@@ -176,6 +203,66 @@ async function subir(miHashMap) {
                         await ceroNumero(f, c, num, fs, "", numSiguiente)
                         f = 0;
                         break;
+=======
+    casilla = document.querySelector(`.position-${f}-${c}`)
+    console.dir(casilla)
+    casilla.textContent = num * 2
+    casillaSiguiente = document.querySelector(`.position-${fs}-${c}`)
+    moverCasilla(f, c, fs)
+
+    // Hay una animación pendiente
+    animacionesPendientes++;
+    console.log(` 1. AUMENTAMOS las animaciones Pendietes (${animacionesPendientes})`)
+
+    casillaSiguiente.addEventListener("transitionend", function terminar() {
+        // Evitamos que el evento se vuelva a ejecutar
+        casillaSiguiente.removeEventListener(
+            "transitionend",
+            moverCasilla
+        );
+        // espera 400ms necesario para que termine de realizarse la animacion de movimiento para ejecutar lo siguiente
+        añadirValorCasilla(f, c, num * 2)
+        console.dir(casillaSiguiente)
+        casillaSiguiente.textContent = 0
+        eliminarValorCasilla(fs, c)
+        console.log(`TODO APLICADO IGUALES ${f}-${c}`)
+
+        // Terminó esta animación
+        animacionesPendientes--;
+
+        console.log(` 1. Se termino la animacion pendiente (${animacionesPendientes})`)
+        if (animacionesPendientes === 0) {
+            console.log("1. No hay animaciones ponemos los aleatorios")
+            ponerAleatorio(matriz);
+            console.log(matriz)
+        } else {
+            console.log(`1. HAY ${animacionesPendientes} ANIMACIONES PENDIENTES, ESPERAMOS`)
+        }
+    });
+}
+
+let animacionesPendientes = 0;
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "ArrowUp") {
+        console.log("Arriba");
+        console.log(miHashMap)
+        for (c = 1; c <= 4; c++) {
+            for (f = 1; f <= 4; f++) {
+                num = miHashMap.get(`position-${f}-${c}`)
+                console.log(`(${f},${c}): ${num}`)
+                for (fs = f + 1; fs <= 4; fs++) {
+                    numSiguiente = miHashMap.get(`position-${fs}-${c}`)
+                    console.log(`Siguiente (${fs},${c}): ${numSiguiente}`)
+                    if (num == 0) {
+                        if (numSiguiente != 0) {
+                            ceroNumero(f, c, num, fs, "", numSiguiente)
+                            f = 0;
+                            break;
+                        } else {
+                            console.log("Son 0 ambos, NO mover")
+                        }
+>>>>>>> efc9be6bcb60ce76a7a963e9a9eb79d6a39f104b
                     } else {
                         console.log("Son 0 ambos, NO mover")
                     }
@@ -199,10 +286,15 @@ async function subir(miHashMap) {
                 }
             }
         }
-
+        console.log(`AL FINAL QUEDAN ${animacionesPendientes} animaciones pendientes`)
+        if (animacionesPendientes === 0) {
+            ponerAleatorio(matriz);
+            console.log(matriz)
+        }
     }
 }
 
+<<<<<<< HEAD
 document.addEventListener("keydown", async (event) => {
 
     if (event.key === "ArrowUp") {
@@ -210,6 +302,8 @@ document.addEventListener("keydown", async (event) => {
         ponerAleatorio(matriz)
     }
 
+=======
+>>>>>>> efc9be6bcb60ce76a7a963e9a9eb79d6a39f104b
     if (event.key === "ArrowDown") {
         console.log("Abajo");
     }
