@@ -44,7 +44,149 @@
         <div id="resultado"></div>
 
     </form>
+    <script>
+        function esBlanco(valor) {
+            // Maneja null, undefined, cadenas vacías o compuestas solo por espacios
+            return valor === null || valor === undefined || String(valor).trim() === '';
+        }
 
+        function radioSelecionado(radio) {
+            for (i = 0; i < radio.length; i++) {
+                if (radio[i].checked) {
+                    return i;
+                }
+            }
+        }
+
+        function validarFormulario() {
+            txtNombre = document.getElementById("nombre")
+            txtApellidos = document.getElementById("apellidos")
+            txtNacimiento = document.getElementById("anoNacimiento")
+            txtEntrada = document.getElementById("anoEntrada")
+            txtSalarioBase = document.getElementById("salarioBase")
+            slctSucursal = document.getElementById("sucursal")
+            rdIrpf = document.getElementsByName("irpf")
+            chckCorreo = document.getElementById("correo")
+            divResultado = document.getElementById("resultado")
+
+            nombre = txtNombre.value
+            if (esBlanco(nombre)) {
+                alert("Campo nombre vacio")
+                txtNombre.focus();
+                return
+            }
+            if (nombre.length < 3) {
+                alert("Nombre muy corto")
+                txtNombre.focus();
+                return
+            }
+            apellidos = txtApellidos.value
+            if (esBlanco(apellidos)) {
+                alert("Campo Apellidos vacio")
+                txtNombre.focus();
+                return
+            }
+            if (nombre.length < 3) {
+                alert("Apellidos muy corto")
+                txtNombre.focus();
+                return
+            }
+            añoNac = txtNacimiento.value
+            añoEntrada = txtEntrada.value
+            if (esBlanco(añoNac)) {
+                alert("Campo Año Nacimiento vacio")
+                añoNac.focus();
+                return
+            }
+            if (isNaN(añoNac)) {
+                alert("Año Nacimiento no numérico")
+                añoNac.focus();
+                return
+            }
+            hoy = new Date()
+            añoActual = hoy.getFullYear();
+            añoNac = Number(añoNac)
+            if (añoNac >= arguments) {
+                alert("Año de nacimiento superior a la de hoy")
+                añoNac.focus();
+                return
+            }
+            edad = añoActual - añoNac
+            if (edad < 18 && edad > 65) {
+                alert("Edad no válida")
+                añoNac.focus();
+                return
+            }
+
+            if (esBlanco(añoEntrada)) {
+                alert("Campo año entrada vacio")
+                añoEntrada.focus();
+                return
+            }
+            if (isNaN(añoEntrada)) {
+                alert("Año entrada numérico")
+                añoEntrada.focus();
+                return
+            }
+            añoEntrada = Number(añoEntrada)
+            if (añoEntrada < 2000 || añoEntrada > añoActual) {
+                alert("Año de entrada no valida")
+                añoEntrada.focus();
+                return
+            }
+
+            edadEntrada = añoEntrada - añoNac
+            if (edadEntrada < 18) {
+                alert("No eras mayor de edad cuando entraste a la empresa. Edad Entrada: " + edadEntrada)
+                añoEntrada.focus();
+                return
+            }
+
+            salarioBase = txtSalarioBase.value
+            if (salarioBase == 0) {
+                alert("Tienes que elegir un Salario Base")
+                txtSalarioBase.focus();
+                return
+            }
+            if (isNaN(salarioBase)) {
+                alert("El salario base no es un número")
+                txtSalarioBase.focus();
+                return
+            }
+            salarioBase = Number(salarioBase)
+
+            if(salarioBase<1100){
+                alert("El salario base no debe ser inferior a 1100")
+                txtSalarioBase.focus();
+                return
+            }
+
+            bonSucursal = slctSucursal.value
+            if(bonSucursal==0){
+                alert("Selecciona una sucursal")
+                slctSucursal.focus()
+                return
+            }
+
+            
+            i = radioSelecionado(rdIrpf)
+            if (i == rdIrpf.length) {
+                alert("Seleccion el IRPF")
+                return;
+            }
+
+            resultado = ""
+            trienios = Math.floor(edadEntrada / 3)
+            resultado+=`Trienios: ${trienios}`
+            pagaEspecial = (salarioBase * 0.10)*trienios
+            resultado+=`Paga especial: ${pagaEspecial}`
+            pagaEspecial += bonSucursal
+            resultado+=`Con bonificación por sucursal: ${pagaEspecial}`
+            irpf = pagaEspecial * rdIrpf[i]
+            resultado+=`Aplicando IRPF: ${pagaEspecial}`
+            divResultado = resultado
+        }
+    </script>
 </body>
 
 </html>

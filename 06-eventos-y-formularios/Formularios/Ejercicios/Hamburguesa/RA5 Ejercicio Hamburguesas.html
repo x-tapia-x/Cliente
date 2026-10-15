@@ -73,6 +73,7 @@
 			patatas = document.getElementById("idpatatas")
 			refresco = document.getElementById("idrefresco")
 			cajaCantidad = document.getElementsByName("cuantas")
+			cajaResultado = document.getElementById("idtotal")
 
 			tam = Number(cajaTam.value)
 			if (tam == 0) {
@@ -105,7 +106,26 @@
 			console.log("Cantidad: " + cajaCantidad[i].value)
 			precio *= cajaCantidad[i].value
 			console.log("Precio Total: " + precio)
+			cajaResultado.value = precio
 
+			cajaPremio = document.getElementById("premio")
+			cajaPremio.style.display = "block";
+		}
+
+		function verpremio() {
+			cajaCodigo = document.getElementById("idcodigo")
+			codigo = Number(cajaCodigo.value)
+			if (codigo == 28001 || codigo == 28001) {
+				alert("En hora buena! Has conseguido un 50% de descuento")
+				cajaResultado = document.getElementById("idtotal")
+				precio = Number(cajaResultado.value)
+				cajaResultado.value = precio - precio * 0.5
+				document.querySelector("body").bgColor = "#FFF7B8"
+				cajaPremio = document.getElementById("premio")
+				cajaPremio.style.display = "none";
+			} else {
+				alert("Que pena no has ganado nada")
+			}
 		}
 	</script>
 </body>
