@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Formulario simple</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 2rem;
+            background-color: #f9f9f9;
+        }
+
+        label {
+            display: block;
+            margin-top: 1rem;
+        }
+
+        input {
+            padding: 0.5rem;
+            margin-top: 0.25rem;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            border: none;
+            background-color: #007bff;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #mensajes {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            min-height: 100px;
+        }
+    </style>
+</head>
+<script>
+    function preguntar() {
+        console.log(document.cookie)
+        if (getCookie('ventanas') == null) {
+            console.log("No hay cookie 'ventanas'")
+            confirmacion = confirm("Aceptas que te mostremos ventanas?")
+            if (confirmacion == true) {
+                document.cookie = `ventanas=yes; max-age=86400; path=/`
+                // Un dia = 86400
+            } else {
+                document.cookie = `ventanas=no`
+            }
+        } else {
+            console.log("Si existe 'ventanas''")
+        }
+    }
+    function validar() {
+        txtAño = document.getElementById("año")
+        txtMes = document.getElementById("mes")
+        if (esBlanco(txtAño.value)) {
+            alert("Año vacio")
+            txtAño.focus()
+            return;
+        }
+        if (isNaN(txtAño.value)) {
+            alert("Año no es un número")
+            txtAño.focus()
+            return;
+        }
+        año = Number(txtAño.value)
+        hoy = new Date();
+        añoActual = hoy.getFullYear()
+        console.log("Hoy: "+hoy)
+        console.log("Año actual: "+añoActual)
+        console.log("Año: "+año)
+        if (año < añoActual) {
+            alert("Año no válido: " + año)
+            txtAño.focus()
+            return;
+        }
+
+        if (esBlanco(txtMes.value)) {
+            alert("Año vacio")
+            txtMes.focus()
+            return;
+        }
+        if (isNaN(txtMes.value)) {
+            alert("Año no es un número")
+            txtMes.focus()
+            return;
+        }
+        mes = Number(txtMes.value)
+        if (mes < 1 || mes > 12) {
+            alert("Año no valido: " + año)
+            txtMes.focus()
+            return;
+        }
+
+    }
+    function ir() {
+    }
+    function jugar() {
+    }
+    function comprobar() {
+    }
+
+
+    function esBlanco(valor) {
+        // Maneja null, undefined, cadenas vacías o compuestas solo por espacios
+        return valor === null || valor === undefined || String(valor).trim() === '';
+    }
+
+    function radioSelecionado(radio) {
+        for (i = 0; i < radio.length; i++) {
+            if (radio[i].checked) {
+                return i;
+            }
+        }
+    }
+
+    function getCookie(c_name) {
+        let miCookie = document.cookie;
+        let busca = c_name + "=";
+        let esta = miCookie.indexOf(busca);
+        if (esta != -1) {
+            ini = miCookie.indexOf("=", esta) + 1;
+            fin = miCookie.indexOf(";", esta);
+            if (fin != -1)
+                valor = miCookie.substr(ini, fin - ini);
+            else
+                valor = miCookie.substr(ini);
+            return valor;
+        }
+        else
+            return null;
+    }
+
+    function borrarCookie(nombre) {
+        document.cookie = nombre + "=; max-age=0";
+    }
+
+    function eliminarTodasLasCookies() {
+        // 1. Convertimos la cadena de cookies en un Array separado por ';'
+        let listaCookies = document.cookie.split(";");
+
+        // 2. Recorremos el Array
+        listaCookies.forEach(cookie => {
+            // Obtenemos solo el nombre de la cookie (lo que está antes del '=')
+            let nombreCookie = cookie.split("=")[0].trim();
+
+            // Si el nombre no está vacío, asignamos fecha en el pasado
+            if (nombreCookie !== "") {
+                document.cookie = `${nombreCookie}=; expires=Thu, 01 Jan 1970 00:00:00 UTC`;
+            }
+        });
+
+        console.log("¡Todas las cookies han sido eliminadas!");
+        location.reload(); // Recarga la página para comprobarlo
+    }
+    function setCookie(c_name, c_value) {
+        document.cookie = c_name + "=" + c_value;
+    }
+</script>
+
+<body onload="preguntar()">
+    <label>Mes:</label>
+    <input type="text" id="mes" size="10" placeholder="Introduce mes">
+    <label>Año:</label>
+    <input type="text" id="año" size="10" placeholder="Introduce año">
+    <br><br>
+    <button onclick="validar()">Validar datos</button>
+    <button onclick="ir()">Plantillas Calendarios</button>
+    <div id="juego" style="display: none;">
+        <button onclick="jugar()">Adivina el día</button> <input type="text" id="numero" size="4"
+            onchange="comprobar()">
+        <h4>Premio <span id="premio">300</span></h4>
+    </div>
+    <div id="errores"></div>
+</body>
+
+</html>

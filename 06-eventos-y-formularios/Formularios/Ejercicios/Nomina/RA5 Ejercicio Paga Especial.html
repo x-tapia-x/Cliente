@@ -138,7 +138,7 @@
             edadEntrada = añoEntrada - añoNac
             if (edadEntrada < 18) {
                 alert("No eras mayor de edad cuando entraste a la empresa. Edad Entrada: " + edadEntrada)
-                añoEntrada.focus();
+                txtEntrada.focus();
                 return
             }
 
@@ -155,36 +155,43 @@
             }
             salarioBase = Number(salarioBase)
 
-            if(salarioBase<1100){
+            if (salarioBase < 1100) {
                 alert("El salario base no debe ser inferior a 1100")
                 txtSalarioBase.focus();
                 return
             }
 
-            bonSucursal = slctSucursal.value
-            if(bonSucursal==0){
+            bonSucursal = Number(slctSucursal.value)
+            if (bonSucursal == 0) {
                 alert("Selecciona una sucursal")
                 slctSucursal.focus()
                 return
             }
 
-            
+
             i = radioSelecionado(rdIrpf)
             if (i == rdIrpf.length) {
                 alert("Seleccion el IRPF")
                 return;
             }
 
+            añosEmpresa = (añoActual - añoEntrada)
+
             resultado = ""
-            trienios = Math.floor(edadEntrada / 3)
-            resultado+=`Trienios: ${trienios}`
-            pagaEspecial = (salarioBase * 0.10)*trienios
-            resultado+=`Paga especial: ${pagaEspecial}`
+            console.log("Año actual: "+añoActual)
+            console.log("Año alta: "+añoEntrada)
+            console.log("Año empresa: "+añosEmpresa)
+            trienios = Math.floor(añosEmpresa / 3)
+            resultado += `Trienios: ${trienios}<br>`
+            pagaEspecial = (salarioBase * 0.10) * trienios
+            resultado += `Paga especial: ${pagaEspecial} €<br>`
             pagaEspecial += bonSucursal
-            resultado+=`Con bonificación por sucursal: ${pagaEspecial}`
-            irpf = pagaEspecial * rdIrpf[i]
-            resultado+=`Aplicando IRPF: ${pagaEspecial}`
-            divResultado = resultado
+            resultado += `Con bonificación por sucursal: ${pagaEspecial} €<br>`
+            irpfAplicar = rdIrpf[i].value / 100
+            console.log("IRPF: "+irpfAplicar)
+            pagaEspecial -= pagaEspecial * irpfAplicar
+            resultado += `Aplicando IRPF: ${pagaEspecial} €<br>`
+            divResultado.innerHTML = resultado
         }
     </script>
 </body>
