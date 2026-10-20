@@ -72,7 +72,7 @@
         txtAño = document.getElementById("año")
         txtMes = document.getElementById("mes")
         divErrores = document.getElementById("errores")
-        errores = "<ul>"
+        errores = ""
         año = Number(txtAño.value)
         hoy = new Date();
         añoActual = hoy.getFullYear()
@@ -83,12 +83,10 @@
                 errores += añadirListaDesordenada("Año no es un número")
             } else {
                 if (año < añoActual) {
-                    errores += añadirListaDesordenada("Año no válido(<"+añoActual+"): " + año)
+                    errores += añadirListaDesordenada("Año no válido(<" + añoActual + "): " + año)
                 }
             }
         }
-
-
 
         mes = Number(txtMes.value)
         if (esBlanco(txtMes.value)) {
@@ -103,14 +101,86 @@
             }
         }
 
-        divErrores.innerHTML = errores + "</ul>"
+        console.log(errores)
+        if (errores.length != 0) {
+            divErrores.innerHTML = "<ul>" + errores + "</ul>"
+            return
+        }
+         divErrores.innerHTML=""
 
+        fecha1 = new Date(año, mes - 1, 1)
+        fecha2 = new Date(año, mes, 0)
+        diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"]
+        primerDia = fecha1.getDate()
+        ultimoDia = fecha2.getDate()
+        console.log(fecha1)
+        console.log(fecha2)
+        console.log("Primer dia: " + fecha1.getDay())
+        console.log("Ultimo dia: " + fecha2.getDay())
+        if (getCookie("ventanas") == "yes") {
+            console.log("MOSTRAR VENTANAS")
+            ventana = window.open("", "_blank", "width=400,height=200,top=100,left=800")
+            if (ventana) {
+                ventana.moveTo(0, 200);
+            }
+            // console.log("Dia de la semana: "+fecha1.getDay())
+            ventana.document.write(`<p>Datos del mes seleccionado</p>`)
+            ventana.document.write(`<p>El mes comienza el ${diasSemana[fecha1.getDay()]} ${primerDia}</p>`)
+            ventana.document.write(`<p>y acaba el dia ${diasSemana[fecha2.getDay()]} ${ultimoDia}</p>`)
+            ventana.document.write(`<button onclick="window.close()">Cerrar</button>`)
+        } else {
+            alert(`Datos del mes seleccionado\nEl mes comienza el ${diasSemana[fecha1.getDay()]} ${primerDia}\ny acaba el dia ${diasSemana[fecha2.getDay()]} ${ultimoDia}`)
+        }
+
+        divJuego = document.getElementById("juego")
+        divJuego.style.display = "block"
     }
+
     function ir() {
+        if (getCookie("ventanas") == "yes") {
+            ventada = window.open("https://www.canva.com/es_es/calendarios/plantillas/", "_blank", "width=500,height=500,top=100,left=300")
+        } else {
+            ventada = window.open("https://www.canva.com/es_es/calendarios/plantillas/", "_self")
+        }
     }
+
+    let a;
+    let diaAlea;
+    let spanPremio;
     function jugar() {
+        diaAlea = obtenerNumeroAleatorio(primerDia, ultimoDia)
+        console.log(diaAlea)
+        spanPremio = document.getElementById("premio")
+        if (!a) {
+            console.log("ACTIVADO INTERVALO")
+            a = setInterval(() => {
+                premio = Number(spanPremio.innerHTML) - 50
+                if (premio == 0) {
+                    clearInterval(a)
+                    spanPremio.innerHTML="Lo siento, no has ganado nada"
+                } else {
+                    spanPremio.innerHTML = premio
+                }
+            }, 3000);
+        }
+        
     }
+
     function comprobar() {
+        if(!a && !diaAlea){
+            console.log("Aun no ha empezado el juego")
+            return
+        }
+        txtNumero = document.getElementById("numero")
+        num = txtNumero.value
+        if(num == diaAlea){
+            console.log("Ha adivinado")
+            premio = Number(spanPremio.innerHTML)
+            spanPremio.innerHTML=`Enhorabuena, Has ganado ${premio}€`
+            clearInterval(a)
+        } else{
+            console.log(`Buen intento ${num} jajaja`)
+        }
     }
 
 
@@ -170,9 +240,15 @@
         document.cookie = c_name + "=" + c_value;
     }
 
+    function obtenerNumeroAleatorio(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
     function añadirListaDesordenada(texto) {
         return "<li>" + texto + "</li>"
     }
+
+
 
 </script>
 
