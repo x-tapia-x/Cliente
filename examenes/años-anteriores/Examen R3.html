@@ -50,61 +50,60 @@
 </head>
 <script>
     function preguntar() {
-        console.log(document.cookie)
+        console.log(document.cookie);
+
         if (getCookie('ventanas') == null) {
-            console.log("No hay cookie 'ventanas'")
-            confirmacion = confirm("Aceptas que te mostremos ventanas?")
-            if (confirmacion == true) {
-                document.cookie = `ventanas=yes; max-age=86400; path=/`
-                // Un dia = 86400
+            console.log("No hay cookie 'ventanas'");
+
+            const confirmacion = confirm("¿Aceptas que te mostremos ventanas?");
+
+            if (confirmacion) {
+                // Guarda 'yes' durante 24 horas
+                document.cookie = "ventanas=yes; max-age=86400; path=/";
             } else {
-                document.cookie = `ventanas=no`
+                // Guarda 'no' SOLO para la sesión actual (se borra al cerrar el navegador)
+                document.cookie = "ventanas=no; path=/";
             }
         } else {
-            console.log("Si existe 'ventanas''")
+            console.log("Sí existe la cookie 'ventanas'");
         }
     }
     function validar() {
         txtAño = document.getElementById("año")
         txtMes = document.getElementById("mes")
-        if (esBlanco(txtAño.value)) {
-            alert("Año vacio")
-            txtAño.focus()
-            return;
-        }
-        if (isNaN(txtAño.value)) {
-            alert("Año no es un número")
-            txtAño.focus()
-            return;
-        }
+        divErrores = document.getElementById("errores")
+        errores = "<ul>"
         año = Number(txtAño.value)
         hoy = new Date();
         añoActual = hoy.getFullYear()
-        console.log("Hoy: "+hoy)
-        console.log("Año actual: "+añoActual)
-        console.log("Año: "+año)
-        if (año < añoActual) {
-            alert("Año no válido: " + año)
-            txtAño.focus()
-            return;
+        if (esBlanco(txtAño.value)) {
+            errores += añadirListaDesordenada("Año vacio")
+        } else {
+            if (isNaN(txtAño.value)) {
+                errores += añadirListaDesordenada("Año no es un número")
+            } else {
+                if (año < añoActual) {
+                    errores += añadirListaDesordenada("Año no válido(<"+añoActual+"): " + año)
+                }
+            }
         }
 
-        if (esBlanco(txtMes.value)) {
-            alert("Año vacio")
-            txtMes.focus()
-            return;
-        }
-        if (isNaN(txtMes.value)) {
-            alert("Año no es un número")
-            txtMes.focus()
-            return;
-        }
+
+
         mes = Number(txtMes.value)
-        if (mes < 1 || mes > 12) {
-            alert("Año no valido: " + año)
-            txtMes.focus()
-            return;
+        if (esBlanco(txtMes.value)) {
+            errores += añadirListaDesordenada("Mes vacio")
+        } else {
+            if (isNaN(txtMes.value)) {
+                errores += añadirListaDesordenada("Mes no es un número")
+            } else {
+                if (mes < 1 || mes > 12) {
+                    errores += añadirListaDesordenada("Mes no válido: " + mes)
+                }
+            }
         }
+
+        divErrores.innerHTML = errores + "</ul>"
 
     }
     function ir() {
@@ -170,6 +169,11 @@
     function setCookie(c_name, c_value) {
         document.cookie = c_name + "=" + c_value;
     }
+
+    function añadirListaDesordenada(texto) {
+        return "<li>" + texto + "</li>"
+    }
+
 </script>
 
 <body onload="preguntar()">
