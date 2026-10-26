@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2</title>
+</head>
+
+<body>
+
+    <script>
+        let formato = /^[01]+$/;
+        let pruebas = ["123456", "01110", "10101", "12a", "0001"];
+
+        console.log("============================")
+        console.log("========= BINARIOS =========")
+        console.log("============================")
+        for (let i = 0; i < pruebas.length; i++) {
+            let texto = pruebas[i];
+
+            if (formato.test(texto)) {
+                console.log(texto + " es binario");
+            } else {
+                console.log(texto + " no es binario");
+            }
+        }
+
+        formato = /^[679][0-9]{8}$/;
+        pruebas = ["612378912", "789654321", "123000123", "980723134", "5467894545", "654654654654", "9216546542", "92165465"];
+
+        console.log("============================")
+        console.log("========= TELEFONO =========")
+        console.log("============================")
+        for (let i = 0; i < pruebas.length; i++) {
+            let texto = pruebas[i];
+
+            if (formato.test(texto)) {
+                console.log(texto + " es un telefono");
+            } else {
+                console.log(texto + " no es un telefono");
+            }
+        }
+
+        formato = /^(901|902|903)[0-9]{6}$/;
+        pruebas = ["612378912", "901654321", "900000123", "904723134", "902894545", "9034654654", "9026546542"];
+
+        console.log("============================")
+        console.log("= TELEFONO (901, 902, 903) =")
+        console.log("============================")
+        for (let i = 0; i < pruebas.length; i++) {
+            let texto = pruebas[i];
+
+            if (formato.test(texto)) {
+                console.log(texto + " es un telefono");
+            } else {
+                console.log(texto + " no es un telefono");
+            }
+        }
+
+        formato = /^(daw|asir|fin)[12]$/i;
+        pruebas = ["ADAW1", "daw2", "daw1", "daw1ero", "1daw", "FIN2", "asir1"];
+
+        console.log("===========================")
+        console.log("===== DAW, ASIR o FIN =====")
+        console.log("===========================")
+        for (let i = 0; i < pruebas.length; i++) {
+            let texto = pruebas[i];
+
+            if (formato.test(texto)) {
+                console.log(texto + " es DAW, ASIR o FIN");
+            } else {
+                console.log(texto + " no es de este insti");
+            }
+        }
+
+        formato = /^(daw|asir|fin)[12]$/gi; // CON la 'g'
+        pruebas = ["daw2", "daw1", "FIN2", "asir1"];
+
+        for (let i = 0; i < pruebas.length; i++) {
+            let texto = pruebas[i];
+
+            console.log("Antes de probar '" + texto + "', lastIndex vale: " + formato.lastIndex);
+            let resultado = formato.test(texto);
+            console.log("Resultado: " + resultado + " | Después de probar, lastIndex pasa a valer: " + formato.lastIndex);
+            console.log("--------------------------------------------------");
+        }
+
+        formato = /^[0-9]+,[0-9]+[$€]$/i;
+        pruebas = ["123,123", "0,12$", "123.12$", "10,99$", "1a1,12$", "12,0€", "12€"];
+
+        console.log("============================")
+        console.log("========= DINERITO =========")
+        console.log("============================")
+        for (let i = 0; i < pruebas.length; i++) {
+            let texto = pruebas[i];
+
+            if (formato.test(texto)) {
+                console.log(texto + " es dinero");
+            } else {
+                console.log(texto + " no es dinero");
+            }
+        }
+
+        /* Seria mejor dividir primero qu empiece, luego comprobamos por lo que termina y finalmente si contiene...*/
+        pruebas = ["www.poker.es", "www.poker.e5", "www.educamadrid.org", "www.juego.com", "www.porno.com", "www.google.com"];
+
+        console.log("===========================")
+        console.log("=========== WEB ===========")
+        console.log("===========================")
+        for (let i = 0; i < pruebas.length; i++) {
+            formato = /^www./;
+            let texto = pruebas[i];
+            console.log("== " + texto)
+            if (!formato.test(texto)) {
+                console.log(" Descartada desde ya");
+            } else {
+                formato = /.(com|org|es)$/;
+                if (!formato.test(texto)) {
+                    console.log("mmm no");
+                } else {
+                    formato = /(poker|porno|juego)/;
+                    if (!formato.test(texto)) {
+                        console.log("No vamos a reestringir esta web")
+                    } else {
+                        console.log("La tenemos que reestringir")
+                    }
+                }
+            }
+        }
+
+        
+        pruebas = ["00:12:36", "12:34:23", "15:01:03","29:12:00", "09:59:59", "19:00:00", "24:00:01"];
+        formato = /^([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/;
+
+        console.log("===========================")
+        console.log("=========== WEB ===========")
+        console.log("===========================")
+        for (let i = 0; i < pruebas.length; i++) {
+            let texto = pruebas[i];
+            if (formato.test(texto)) {
+                console.log(texto + " Hora medianamente correcta")
+            } else {
+                console.log(texto + " Nah esa no es una hora")
+            }
+        }
+    </script>
+</body>
+
+</html>
