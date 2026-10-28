@@ -129,19 +129,34 @@
             }
         }
 
-        
-        pruebas = ["00:12:36", "12:34:23", "15:01:03","29:12:00", "09:59:59", "19:00:00", "24:00:01"];
+
+        pruebas = ["00:12:36", "12:34:23", "15:01:03", "29:12:00", "09:59:59", "19:00:00", "24:00:01"];
         formato = /^([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/;
 
-        console.log("===========================")
-        console.log("=========== WEB ===========")
-        console.log("===========================")
+        console.log("============================")
+        console.log("=========== HORA ===========")
+        console.log("============================")
         for (let i = 0; i < pruebas.length; i++) {
             let texto = pruebas[i];
             if (formato.test(texto)) {
-                console.log(texto + " Hora medianamente correcta")
+                console.log(texto + " Hora correcta")
             } else {
                 console.log(texto + " Nah esa no es una hora")
+            }
+        }
+
+        pruebas = ["00/12/2026", "02/02/2022", "12/12/2026", "32:11:2004", "30:02:2025"];
+        formato = /^([012]\d|3[012])$/;
+
+        console.log("============================")
+        console.log("=========== FECHA ==========")
+        console.log("============================")
+        for (let i = 0; i < pruebas.length; i++) {
+            let texto = pruebas[i];
+            if (formato.test(texto)) {
+                console.log(texto + " FECHA correcta")
+            } else {
+                console.log(texto + " Nah esa no es una fecha")
             }
         }
     </script>
