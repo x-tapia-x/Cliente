@@ -159,7 +159,61 @@
                 console.log(texto + " Nah esa no es una fecha")
             }
         }
-    </script>
+
+
+        pruebas = ["122026", "2O2212", "2026123", "200423a", "a123456"];
+        formato = /^\d{6}$/;
+
+        console.log("======================================")
+        console.log("=========== CONTRASEÑA DIG ===========")
+        console.log("======================================")
+        for (let i = 0; i < pruebas.length; i++) {
+            let texto = pruebas[i];
+            if (formato.test(texto)) {
+                console.log(texto + " contraseña SOLO DIGITOS correcta")
+            } else {
+                console.log(texto + " contraseña SOLO DIGITOS incorrecta")
+            }
+        }
+
+        pruebas = ["12A12", "a123b2", "12as1a", "asdff", "12345", "as12.a"];
+        formato = /^(\d|[a-z])+$/;
+
+        console.log("=====================================================")
+        console.log("=========== CONTRASEÑA NUM Y LETRAS MINUS ===========")
+        console.log("=====================================================")
+        for (let i = 0; i < pruebas.length; i++) {
+            let texto = pruebas[i];
+            if (formato.test(texto)) {
+                console.log(texto + " contraseña NUM o LETRAS MINUSCULAS correcta")
+            } else {
+                console.log(texto + " contraseña NUM o LETRAS MINUSCULAS incorrecta")
+            }
+        }
+
+        pruebas = ["12A12", "a123b2", "12as1a", "asdff", "12345", "as12.a"];
+        formato = /^(\d|[a-z]){6,8}$/;
+        formato1 =/\d+/;
+        formato2 = /[a-z]+/;
+        console.log("===========================================================")
+        console.log("=========== CONTRASEÑA NUM Y LETRAS MINUS (6-8) ===========")
+        console.log("===========================================================")
+        for (let i = 0; i < pruebas.length; i++) {
+            let texto = pruebas[i];
+            if (formato.test(texto)) {
+                console.log(texto + " contraseña NUM o LETRAS MINUSCULAS (6-8) correcta")
+            } else {
+                console.log(texto + " contraseña NUM o LETRAS MINUSCULAS (6-8) incorrecta")
+            }
+        }
+        console.log("PRUEBAA")
+        console.log(/^(a+|b+)$/.test("aaab"))
+        console.log(/^(a+|b+)$/.test("aaa."))
+        console.log(/^(a+|b+)$/.test("aaa1"))
+        console.log(/^(a+|b+)$/.test("aaaa"))
+        console.log(/^(a+|b+)$/.test("aaaba"))
+
+        </script>
 </body>
 
 </html>
