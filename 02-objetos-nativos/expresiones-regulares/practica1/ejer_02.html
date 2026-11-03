@@ -10,7 +10,7 @@
 <body>
 
     <script>
-        let formato = /^[01]+$/;
+        let formato = /^(1[01]*|0)$/;
         let pruebas = ["123456", "01110", "10101", "12a", "0001"];
 
         console.log("============================")
@@ -26,7 +26,7 @@
             }
         }
 
-        formato = /^[679][0-9]{8}$/;
+        formato = /^[67][0-9]{8}$/;
         pruebas = ["612378912", "789654321", "123000123", "980723134", "5467894545", "654654654654", "9216546542", "92165465"];
 
         console.log("============================")
@@ -86,8 +86,8 @@
             console.log("--------------------------------------------------");
         }
 
-        formato = /^[0-9]+,[0-9]+[$€]$/i;
-        pruebas = ["123,123", "0,12$", "123.12$", "10,99$", "1a1,12$", "12,0€", "12€"];
+        formato = /^(0|[1-9]\d*),[0-9]{2}[\$€]$/i;
+        pruebas = ["0,123", "123,123", "1000,123", "0,12$", "123.12$", "10,99$", "1a1,12$", "12,0€", "12€"];
 
         console.log("============================")
         console.log("========= DINERITO =========")
@@ -102,6 +102,23 @@
             }
         }
 
+        formato = /^(0|[1-9]\d*),\d{2}[$€]$/;
+        pruebas = ["0,123", "123,123", "1000,123", "0,12$", "123.12$", "10,99$", "1a1,12$", "12,0€", "12€"];
+
+        console.log("============================")
+        console.log("========= DINERITO AL =========")
+        console.log("============================")
+        for (let i = 0; i < pruebas.length; i++) {
+            let texto = pruebas[i];
+
+            if (formato.test(texto)) {
+                console.log(texto + " es dinero");
+            } else {
+                console.log(texto + " no es dinero");
+            }
+        }
+
+
         /* Seria mejor dividir primero qu empiece, luego comprobamos por lo que termina y finalmente si contiene...*/
         pruebas = ["www.poker.es", "www.poker.e5", "www.educamadrid.org", "www.juego.com", "www.porno.com", "www.google.com"];
 
@@ -115,11 +132,11 @@
             if (!formato.test(texto)) {
                 console.log(" Descartada desde ya");
             } else {
-                formato = /.(com|org|es)$/;
+                formato = /\.(com|org|es)$/;
                 if (!formato.test(texto)) {
                     console.log("mmm no");
                 } else {
-                    formato = /(poker|porno|juego)/;
+                    formato = /.*(poker|porno|juego).*/;
                     if (!formato.test(texto)) {
                         console.log("No vamos a reestringir esta web")
                     } else {
@@ -146,7 +163,7 @@
         }
 
         pruebas = ["00/12/2026", "02/02/2022", "12/12/2026", "32:11:2004", "30:02:2025"];
-        formato = /^([012]\d|3[012])$/;
+        formato = /^([012]\d|3[012])\/(0[1-9]|1[0-2])\/[0-9]{4}$/;
 
         console.log("============================")
         console.log("=========== FECHA ==========")
@@ -193,7 +210,7 @@
 
         pruebas = ["12A12", "a123b2", "12as1a", "asdff", "12345", "as12.a"];
         formato = /^(\d|[a-z]){6,8}$/;
-        formato1 =/\d+/;
+        formato1 = /\d+/;
         formato2 = /[a-z]+/;
         console.log("===========================================================")
         console.log("=========== CONTRASEÑA NUM Y LETRAS MINUS (6-8) ===========")
@@ -213,7 +230,7 @@
         console.log(/^(a+|b+)$/.test("aaaa"))
         console.log(/^(a+|b+)$/.test("aaaba"))
 
-        </script>
+    </script>
 </body>
 
 </html>
