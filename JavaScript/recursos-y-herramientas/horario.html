@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horario DAW 2</title>
+  <style>
+    /* Google Font */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+    :root {
+      /* Colores base */
+      --bg-color: #f4f6f9;
+      --card-bg: #ffffff;
+      --text-main: #2d3748;
+      --border-color: #e2e8f0;
+
+      /* Paleta de asignaturas (Tonos Soft / Pastel) */
+      --color-despliegue: #8b5cf6;     /* Púrpura suave */
+      --color-interfaces: #10b981;    /* Verde esmeralda */
+      --color-cliente: #f59e0b;       /* Ámbar / Naranja */
+      --color-servidor: #3b82f6;      /* Azul claro */
+      --color-ipe: #ec4899;           /* Rosa / Magenta */
+      --color-python: #0284c7;        /* Azul océano */
+      --color-ingles: #ef4444;        /* Rojo suave */
+      --color-digitalizacion: #9ca3af;  /* Gris neutro */
+      --color-sostenibilidad: #b8a99a;  /* Marrón claro */
+      
+      /* Filas especiales */
+      --color-break: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .schedule-container {
+      width: 100%;
+      max-width: 1100px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .schedule-header {
+      background: linear-gradient(135deg, #e11d48, #f43f5e);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      min-width: 750px;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      border: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    th {
+      background-color: #f8fafc;
+      color: #64748b;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .time-col {
+      width: 90px;
+      font-weight: 700;
+      color: #475569;
+      background-color: #f8fafc;
+      font-size: 0.9rem;
+    }
+
+    /* Estilo de los bloques de asignaturas */
+    .subject {
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 10px 6px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      height: 100%;
+    }
+
+    .subject:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .subject-title {
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      line-height: 1.2;
+      letter-spacing: 0.3px;
+    }
+
+    .teacher {
+      font-weight: 400;
+      font-size: 0.78rem;
+      opacity: 0.92;
+    }
+
+    /* Clases específicas de asignaturas */
+    .despliegue     { background-color: var(--color-despliegue); }
+    .interfaces     { background-color: var(--color-interfaces); }
+    .cliente        { background-color: var(--color-cliente); }
+    .digitalizacion { background-color: var(--color-digitalizacion); }
+    .servidor       { background-color: var(--color-servidor); }
+    .ipe            { background-color: var(--color-ipe); }
+    .sostenibilidad { background-color: var(--color-sostenibilidad); }
+    .python         { background-color: var(--color-python); }
+    .ingles         { background-color: var(--color-ingles); }
+
+    /* Filas de descanso / Pausas */
+    .break-row td {
+      background-color: var(--color-break);
+      color: #64748b;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="schedule-container">
+    <div class="schedule-header">
+      Horario DAW 2
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Hora</th>
+            <th>Lunes</th>
+            <th>Martes</th>
+            <th>Miércoles</th>
+            <th>Jueves</th>
+            <th>Viernes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- 08:30 -->
+          <tr>
+            <td class="time-col">08:30</td>
+            <td>
+              <div class="subject despliegue">
+                <span class="subject-title">Despliegue</span>
+                <span class="teacher">Eva Moya</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject interfaces">
+                <span class="subject-title">Interfaces</span>
+                <span class="teacher">Eva Moya</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject cliente">
+                <span class="subject-title">Cliente</span>
+                <span class="teacher">Yolanda Barrio</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject digitalizacion">
+                <span class="subject-title">Digitalización</span>
+                <span class="teacher">Rosa Rodríguez</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject servidor">
+                <span class="subject-title">Servidor</span>
+                <span class="teacher">Rosa Rodríguez</span>
+              </div>
+            </td>
+          </tr>
+
+          <!-- 09:25 Buenos Días -->
+          <tr class="break-row">
+            <td class="time-col">09:25</td>
+            <td colspan="5">Buenos Días</td>
+          </tr>
+
+          <!-- 09:35 -->
+          <tr>
+            <td class="time-col">09:35</td>
+            <td>
+              <div class="subject ipe">
+                <span class="subject-title">IPE II</span>
+                <span class="teacher">Juan González</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject python">
+                <span class="subject-title">Python</span>
+                <span class="teacher">Rosa Rodríguez</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject cliente">
+                <span class="subject-title">Cliente</span>
+                <span class="teacher">Yolanda Barrio</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject sostenibilidad">
+                <span class="subject-title">Sostenibilidad</span>
+                <span class="teacher">Rosa Rodríguez</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject servidor">
+                <span class="subject-title">Servidor</span>
+                <span class="teacher">Rosa Rodríguez</span>
+              </div>
+            </td>
+          </tr>
+
+          <!-- 10:30 -->
+          <tr>
+            <td class="time-col">10:30</td>
+            <td>
+              <div class="subject interfaces">
+                <span class="subject-title">Interfaces</span>
+                <span class="teacher">Eva Moya</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject cliente">
+                <span class="subject-title">Cliente</span>
+                <span class="teacher">Yolanda Barrio</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject ipe">
+                <span class="subject-title">IPE II</span>
+                <span class="teacher">Juan González</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject interfaces">
+                <span class="subject-title">Interfaces</span>
+                <span class="teacher">Eva Moya</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject python">
+                <span class="subject-title">Python</span>
+                <span class="teacher">Rosa Rodríguez</span>
+              </div>
+            </td>
+          </tr>
+
+          <!-- 11:25 Recreo -->
+          <tr class="break-row">
+            <td class="time-col">11:25</td>
+            <td colspan="5">Recreo</td>
+          </tr>
+
+          <!-- 11:55 -->
+          <tr>
+            <td class="time-col">11:55</td>
+            <td>
+              <div class="subject servidor">
+                <span class="subject-title">Servidor</span>
+                <span class="teacher">Rosa Rodríguez</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject ingles">
+                <span class="subject-title">Inglés</span>
+                <span class="teacher">Serafín Aguilar</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject python">
+                <span class="subject-title">Python</span>
+                <span class="teacher">Rosa Rodríguez</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject cliente">
+                <span class="subject-title">Cliente</span>
+                <span class="teacher">Yolanda Barrio</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject interfaces">
+                <span class="subject-title">Interfaces</span>
+                <span class="teacher">Eva Moya</span>
+              </div>
+            </td>
+          </tr>
+
+          <!-- 12:50 -->
+          <tr>
+            <td class="time-col">12:50</td>
+            <td>
+              <div class="subject servidor">
+                <span class="subject-title">Servidor</span>
+                <span class="teacher">Rosa Rodríguez</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject servidor">
+                <span class="subject-title">Servidor</span>
+                <span class="teacher">Rosa Rodríguez</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject servidor">
+                <span class="subject-title">Servidor</span>
+                <span class="teacher">Rosa Rodríguez</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject cliente">
+                <span class="subject-title">Cliente</span>
+                <span class="teacher">Yolanda Barrio</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject ingles">
+                <span class="subject-title">Inglés</span>
+                <span class="teacher">Serafín Aguilar</span>
+              </div>
+            </td>
+          </tr>
+
+          <!-- 13:45 -->
+          <tr>
+            <td class="time-col">13:45</td>
+            <td>
+              <div class="subject cliente">
+                <span class="subject-title">Cliente</span>
+                <span class="teacher">Yolanda Barrio</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject servidor">
+                <span class="subject-title">Servidor</span>
+                <span class="teacher">Rosa Rodríguez</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject servidor">
+                <span class="subject-title">Servidor</span>
+                <span class="teacher">Rosa Rodríguez</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject despliegue">
+                <span class="subject-title">Despliegue</span>
+                <span class="teacher">Eva Moya</span>
+              </div>
+            </td>
+            <td>
+              <div class="subject despliegue">
+                <span class="subject-title">Despliegue</span>
+                <span class="teacher">Eva Moya</span>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</body>
+</html>

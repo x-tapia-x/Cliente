@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abecedario</title>
+</head>
+
+<body onkeydown="teclado(event, this)">
+
+</body>
+<script>
+    function teclado(evento, elemento) {
+        console.log("Tipo: " + evento.type)
+        console.log("Key: " + evento.key)
+        console.log("Key code: " + evento.keyCode)
+        if (evento.key == "Backspace") {
+            body = document.querySelector("body")
+            body.removeChild(body.lastChild);
+            return
+        }
+        else if (evento.key == "Enter") {
+            elemento.innerHTML += `<br><img src="abecedario/espacio.PNG"><br>`
+            return
+        }else if (evento.key == " ") {
+            elemento.innerHTML += `<img src="abecedario/espacio.PNG">`
+            return
+        } else if(/[a-z]/.test(evento.key)){
+            elemento.innerHTML += `<img src="abecedario/${evento.key}.PNG">`
+            return
+        } else {
+            console.log(evento.key+" no valido")
+        }
+    }
+</script>
+
+</html>

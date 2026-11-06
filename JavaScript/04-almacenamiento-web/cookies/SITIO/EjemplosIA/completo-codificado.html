@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema Avanzado de Gestión de Cookies</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; line-height: 1.6; background-color: #f8f9fa; color: #333; }
+    .dark-mode { background-color: #1e1e1e; color: #f1f1f1; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .card { background: #ffffff; border: 1px solid #e0e0e0; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    .dark-mode .card { background: #2d2d2d; border-color: #444; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    button { padding: 9px 15px; border: none; border-radius: 4px; cursor: pointer; background: #007bff; color: white; font-weight: bold; margin-top: 5px; }
+    button:hover { background: #0056b3; }
+    button.btn-danger { background: #dc3545; }
+    button.btn-danger:hover { background: #bd2130; }
+    input, select { width: 100%; padding: 8px; margin: 6px 0 12px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+    .dark-mode input, .dark-mode select { background: #3d3d3d; color: #fff; border-color: #555; }
+    pre { background: #282c34; color: #abb2bf; padding: 15px; border-radius: 6px; overflow-x: auto; font-size: 13px; }
+    .badge { background: #17a2b8; color: white; padding: 3px 8px; border-radius: 12px; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Panel Avanzado de Auditoría y Cookies</h1>
+
+  <!-- SECCIÓN 1: PERFIL Y ESTADÍSTICAS DEL USUARIO -->
+  <div class="card">
+    <h2>1. Estado del Perfil (Leído desde Cookies)</h2>
+    <div class="grid">
+      <div>
+        <p><strong>Usuario:</strong> <span id="lblUsuario">No registrado</span></p>
+        <p><strong>Fecha Nacimiento:</strong> <span id="lblFechaNac">--/--/----</span></p>
+        <p><strong>Edad Calculada:</strong> <span id="lblEdad" class="badge">--</span></p>
+      </div>
+      <div>
+        <p><strong>Nº de Visitas:</strong> <span id="lblVisitas">0</span></p>
+        <p><strong>Última Sesión:</strong> <span id="lblUltimoAcceso">Nunca</span></p>
+        <p><strong>Última Modificación:</strong> <span id="lblUltimoCambio">Sin cambios</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 2: FORMULARIO DE REGISTRO / ACTUALIZACIÓN -->
+  <div class="card">
+    <h2>2. Configurar o Actualizar Datos</h2>
+    <div class="grid">
+      <div>
+        <label for="txtNombre">Nombre completo (admite tildes y eñes):</label>
+        <input type="text" id="txtNombre" placeholder="Ej: María José Peña">
+
+        <label for="txtFechaNac">Fecha de Nacimiento:</label>
+        <input type="date" id="txtFechaNac">
+      </div>
+      <div>
+        <label for="selTema">Preferencia de Tema:</label>
+        <select id="selTema">
+          <option value="claro">Claro</option>
+          <option value="oscuro">Oscuro</option>
+        </select>
+
+        <label for="numDias">Expiración de cookies (días):</label>
+        <input type="number" id="numDias" value="15">
+      </div>
+    </div>
+    <button onclick="guardarPerfilCompleto()">Guardar / Actualizar Perfil</button>
+  </div>
+
+  <!-- SECCIÓN 3: OPERACIONES Y BORRADO -->
+  <div class="card">
+    <h2>3. Acciones de Gestión</h2>
+    <button onclick="actualizarSoloTema()">Cambiar Tema Rápidamente</button>
+    <button onclick="borrarPerfil()">Borrar Datos Personales</button>
+    <button onclick="borrarTodo()" class="btn-danger">Destruir TODAS las Cookies</button>
+  </div>
+
+  <!-- SECCIÓN 4: INSPECTOR TÉCNICO -->
+  <div class="card">
+    <h2>4. Inspector de Cookies (`document.cookie` en vivo)</h2>
+    <button onclick="refrescarInspector()">Inspeccionar Cadena Raw</button>
+    <pre id="salidaInspector">Cargando datos...</pre>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // MÓDULO DE FUNCIONES AUXILIARES PARA COOKIES
+  // =========================================================================
+
+  /**
+   * Guarda una cookie configurando nombre, valor, caducidad en días y ruta[cite: 4, 7].
+   * Utiliza encodeURIComponent para soportar caracteres especiales.
+   */
+  function setCookie(nombre, valor, dias) {
+    let valorCodificado = encodeURIComponent(valor);
+    let expiracion = "";
+
+    if (dias) {
+      let fecha = new Date(); // Fecha del sistema[cite: 7]
+      fecha.setTime(fecha.getTime() + (dias * 24 * 60 * 60 * 1000));
+      expiracion = "; expires=" + fecha.toUTCString(); // Formato UTC/GMT obligatorio[cite: 4, 7]
+    }
+
+    // Guardamos la cookie con SameSite=Lax para seguridad básica[cite: 4, 5]
+    document.cookie = nombre + "=" + valorCodificado + expiracion + "; path=/; SameSite=Lax";
+  }
+
+  /**
+   * Obtiene y decodifica el valor de una cookie por su nombre[cite: 7].
+   */
+  function getCookie(nombre) {
+    let busca = nombre + "=";
+    let arrayCookies = document.cookie.split(';'); //[cite: 3]
+
+    for (let i = 0; i < arrayCookies.length; i++) {
+      let c = arrayCookies[i].trim();
+      if (c.indexOf(busca) === 0) {
+        let valorObtenido = c.substring(busca.length, c.length);
+        return decodeURIComponent(valorObtenido);
+      }
+    }
+    return null;
+  }
+
+  /**
+   * Elimina una cookie marcando su duración a 0 segundos o fecha expirada[cite: 7, 8].
+   */
+  function delCookie(nombre) {
+    document.cookie = nombre + "=; max-age=0; path=/"
+  }
+
+  // =========================================================================
+  // LÓGICA DE NEGOCIO Y CÁLCULOS
+  // =========================================================================
+
+  // Se ejecuta automáticamente al cargar la página
+  window.onload = function() {
+    registrarAcceso();
+    cargarDatosEnPantalla();
+    refrescarInspector();
+  };
+
+  // 1. Registro de visitas y fecha de último acceso[cite: 3]
+  function registrarAcceso() {
+    // Contador de visitas[cite: 3]
+    let visitas = getCookie("user_visitas");
+    visitas = visitas ? parseInt(visitas) + 1 : 1;
+    setCookie("user_visitas", visitas, 30);
+
+    // Registro de fecha/hora del acceso actual
+    let ahora = new Date().toLocaleString("es-ES");
+    let ultimoAccesoPrevio = getCookie("user_ultimo_acceso");
+
+    // Guardamos la fecha actual para la próxima sesión
+    setCookie("user_ultimo_acceso", ahora, 30);
+
+    // Mostramos cuándo fue la ÚLTIMA vez (antes de esta carga)
+    document.getElementById("lblUltimoAcceso").innerText = ultimoAccesoPrevio ? ultimoAccesoPrevio : "¡Es tu primera visita!";
+  }
+
+  // 2. Guardar perfil completo (Nombre, Fecha Nacimiento, Tema, Auditoría)
+  function guardarPerfilCompleto() {
+    let nombre = document.getElementById("txtNombre").value;
+    let fechaNac = document.getElementById("txtFechaNac").value;
+    let tema = document.getElementById("selTema").value;
+    let dias = parseInt(document.getElementById("numDias").value) || 7;
+
+    if (!nombre || !fechaNac) {
+      alert("Por favor, rellena el nombre y la fecha de nacimiento.");
+      return;
+    }
+
+    // Timestamp de auditoría
+    let fechaCambio = new Date().toLocaleString("es-ES");
+
+    // Guardar cookies individuales
+    setCookie("user_nombre", nombre, dias);
+    setCookie("user_fecha_nac", fechaNac, dias);
+    setCookie("user_tema", tema, dias);
+    setCookie("user_ultimo_cambio", fechaCambio, dias);
+
+    // Recargar vista
+    cargarDatosEnPantalla();
+    refrescarInspector();
+  }
+
+  // 3. Cargar y procesar los datos de las cookies para mostrarlos
+  function cargarDatosEnPantalla() {
+    let nombre = getCookie("user_nombre");
+    let fechaNac = getCookie("user_fecha_nac");
+    let tema = getCookie("user_tema");
+    let visitas = getCookie("user_visitas");
+    let ultimoCambio = getCookie("user_ultimo_cambio");
+
+    // Mostrar datos básicos
+    document.getElementById("lblUsuario").innerText = nombre || "No registrado";
+    document.getElementById("lblFechaNac").innerText = fechaNac || "--/--/----";
+    document.getElementById("lblVisitas").innerText = visitas || "0";
+    document.getElementById("lblUltimoCambio").innerText = ultimoCambio || "Sin cambios registrados";
+
+    // Calcular edad si existe fecha de nacimiento
+    if (fechaNac) {
+      document.getElementById("lblEdad").innerText = calcularEdad(fechaNac) + " años";
+      document.getElementById("txtFechaNac").value = fechaNac;
+    } else {
+      document.getElementById("lblEdad").innerText = "--";
+    }
+
+    if (nombre) document.getElementById("txtNombre").value = nombre;
+
+    // Aplicar tema
+    if (tema) {
+      document.getElementById("selTema").value = tema;
+      aplicarTema(tema);
+    }
+  }
+
+  // Función para calcular la edad exacta en años
+  function calcularEdad(fechaNacimientoStr) {
+    let hoy = new Date();
+    let fechaNac = new Date(fechaNacimientoStr);
+    let edad = hoy.getFullYear() - fechaNac.getFullYear();
+    let mes = hoy.getMonth() - fechaNac.getMonth();
+
+    if (mes < 0 || (mes === 0 && hoy.getDate() < fechaNac.getDate())) {
+      edad--;
+    }
+    return edad;
+  }
+
+  // 4. Modificar únicamente una cookie (Tema)
+  function actualizarSoloTema() {
+    let temaActual = getCookie("user_tema") === "oscuro" ? "claro" : "oscuro";
+    let fechaCambio = new Date().toLocaleString("es-ES");
+
+    setCookie("user_tema", temaActual, 15);
+    setCookie("user_ultimo_cambio", "Tema cambiado a " + temaActual + " (" + fechaCambio + ")", 15);
+
+    cargarDatosEnPantalla();
+    refrescarInspector();
+  }
+
+  function aplicarTema(tema) {
+    if (tema === "oscuro") {
+      document.body.classList.add("dark-mode");
+    } else {
+      document.body.classList.remove("dark-mode");
+    }
+  }
+
+  // 5. Borrar cookies de perfil
+  function borrarPerfil() {
+    delCookie("user_nombre");
+    delCookie("user_fecha_nac");
+    delCookie("user_ultimo_cambio");
+
+    document.getElementById("txtNombre").value = "";
+    document.getElementById("txtFechaNac").value = "";
+
+    cargarDatosEnPantalla();
+    refrescarInspector();
+  }
+
+  // 6. Eliminar absolutamente TODAS las cookies asociadas al dominio[cite: 8]
+  function borrarTodo() {
+    let cookies = document.cookie.split(";")
+
+    for (let i = 0; i < cookies.length; i++) {
+      let nombre = cookies[i].split("=")[0].trim();
+      delCookie(nombre);
+    }
+
+    aplicarTema("claro");
+    cargarDatosEnPantalla();
+    refrescarInspector();
+  }
+
+  // 7. Visualizar el contenido bruto de `document.cookie`[cite: 3, 5]
+  function refrescarInspector() {
+    let raw = document.cookie;
+    if (!raw) {
+      document.getElementById("salidaInspector").innerText = "[No hay cookies guardadas en este dominio]";
+      return;
+    }
+
+    // Formatear para que se vea ordenado en el <pre>
+    let formateado = raw.split("; ").join("\n");
+    document.getElementById("salidaInspector").innerText = formateado;
+  }
+</script>
+
+</body>
+</html>

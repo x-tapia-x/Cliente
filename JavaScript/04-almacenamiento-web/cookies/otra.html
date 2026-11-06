@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body onload="cargarDatos()">
+    <h1>PROBANDO COOKIES</h1>
+    <h4>Estás en otra</h4>
+    Nombre: <span id="nombre"></span>
+    <br>
+    Apodo: <span id="apodo"></span>
+    <br>
+    Estado: <span id="estado"></span>
+    <script>
+        	function getCookie(c_name) {
+		let miCookie = document.cookie;
+		let busca = c_name + "=";
+		let esta = miCookie.indexOf(busca);
+		if (esta != -1) {
+			ini = miCookie.indexOf("=", esta) + 1;
+			fin = miCookie.indexOf(";", esta);
+			if (fin != -1)
+				valor = miCookie.substr(ini, fin - ini);
+			else
+				valor = miCookie.substr(ini);
+			return valor;
+		}
+		else
+			return null;
+	}
+	function cargarDatos(){
+        cjNombre = document.getElementById("nombre")
+        cjApodo = document.getElementById("apodo")
+        cjEstado = document.getElementById("estado")
+        cjNombre.textContent=getCookie("nombre");
+        cjApodo.textContent=getCookie("apodo");
+        cjEstado.textContent=getCookie("estado");
+    }
+    </script>
+</body>
+</html>

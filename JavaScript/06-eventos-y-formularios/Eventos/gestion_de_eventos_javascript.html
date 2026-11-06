@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio Interactivo de Eventos JS - RA5</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        code, pre, .font-mono {
+            font-family: 'Fira Code', monospace;
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        .event-flash {
+            animation: pulse-bg 0.5s ease-out;
+        }
+        @keyframes pulse-bg {
+            0% { transform: scale(0.98); opacity: 0.7; }
+            50% { transform: scale(1.01); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-indigo-600 rounded-lg text-white">
+                    <i data-lucide="zap" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">
+                        JS Event Lab & Manual RA5
+                    </h1>
+                    <p class="text-xs text-slate-400">Desarrollo Web en Entorno Cliente - Salesianas</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2 text-xs bg-slate-950 px-3 py-1.5 rounded-full border border-slate-700">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                <span class="text-slate-300">Escuchando eventos DOM</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <div class="max-w-7xl mx-auto w-full px-4 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Navigation Tabs Sidebar (Desktop) / Top menu (Mobile) -->
+        <nav class="lg:col-span-3 flex flex-col gap-2">
+            <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 backdrop-blur">
+                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">Categorías</p>
+                <div class="flex flex-col gap-1" id="tabContainer">
+                    <button onclick="switchTab('mouse')" id="tab-mouse" class="tab-btn active flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition bg-indigo-600 text-white shadow-lg shadow-indigo-600/30">
+                        <i data-lucide="mouse-pointer" class="w-4 h-4"></i> Eventos de Ratón
+                    </button>
+                    <button onclick="switchTab('keyboard')" id="tab-keyboard" class="tab-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-700/50">
+                        <i data-lucide="keyboard" class="w-4 h-4"></i> Eventos de Teclado
+                    </button>
+                    <button onclick="switchTab('forms')" id="tab-forms" class="tab-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-700/50">
+                        <i data-lucide="file-text" class="w-4 h-4"></i> Formularios y HTML
+                    </button>
+                    <button onclick="switchTab('coords')" id="tab-coords" class="tab-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-700/50">
+                        <i data-lucide="crosshair" class="w-4 h-4"></i> Coordenadas
+                    </button>
+                    <button onclick="switchTab('listeners')" id="tab-listeners" class="tab-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-700/50">
+                        <i data-lucide="layers" class="w-4 h-4"></i> addEventListener
+                    </button>
+                    <button onclick="switchTab('this-event')" id="tab-this-event" class="tab-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-700/50">
+                        <i data-lucide="code" class="w-4 h-4"></i> Objeto event & `this`
+                    </button>
+                </div>
+            </div>
+
+            <!-- Context Info Card -->
+            <div class="bg-indigo-950/40 border border-indigo-800/40 rounded-xl p-4 text-xs text-indigo-300">
+                <div class="flex items-center gap-2 font-bold mb-1 text-indigo-200">
+                    <i data-lucide="info" class="w-4 h-4"></i> Modelo de Eventos
+                </div>
+                <p class="leading-relaxed">
+                    JS opera mediante programación orientada a eventos. Cuando el usuario interactúa, se dispara un evento y se ejecuta su correspondiente <span class="font-mono text-amber-300">event handler</span>.
+                </p>
+            </div>
+        </nav>
+
+        <!-- Main Content Interactive Panels -->
+        <main class="lg:col-span-9 flex flex-col gap-6">
+
+            <!-- TAB 1: MOUSE EVENTS -->
+            <section id="section-mouse" class="tab-content flex flex-col gap-6">
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-xl">
+                    <h2 class="text-xl font-bold mb-2 flex items-center gap-2 text-indigo-400">
+                        <i data-lucide="mouse-pointer"></i> Eventos del Ratón
+                    </h2>
+                    <p class="text-slate-400 text-sm mb-6">
+                        Experimenta con los eventos de puntero. Realiza acciones sobre cada una de las áreas designadas para ver cómo interactúan.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Click & Double Click -->
+                        <div class="p-5 rounded-lg bg-slate-900/80 border border-slate-700 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-mono px-2 py-1 bg-indigo-950 text-indigo-300 rounded border border-indigo-700">onclick / ondblclick</span>
+                                <h3 class="font-semibold mt-2 text-sm text-slate-200">Clic Simple y Doble Clic</h3>
+                                <p class="text-xs text-slate-400 mt-1">Disparadores al presionar y soltar el botón principal.</p>
+                            </div>
+                            <div class="mt-4 flex gap-2">
+                                <button onclick="logEvent(event, 'Clic efectuado en Botón 1')" ondblclick="logEvent(event, 'Doble Clic efectuado en Botón 1')" 
+                                        class="flex-1 py-3 px-4 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white rounded-lg font-medium text-xs transition">
+                                    Haz Clic o Doble Clic
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- MouseDown & MouseUp -->
+                        <div class="p-5 rounded-lg bg-slate-900/80 border border-slate-700 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-mono px-2 py-1 bg-indigo-950 text-indigo-300 rounded border border-indigo-700">onmousedown / onmouseup</span>
+                                <h3 class="font-semibold mt-2 text-sm text-slate-200">Presionar y Soltar (Estado)</h3>
+                                <p class="text-xs text-slate-400 mt-1">Diferencia el instante exacto en que se baja y sube el botón.</p>
+                            </div>
+                            <div class="mt-4">
+                                <button onmousedown="logEvent(event, 'Botón presionado hacia abajo')" onmouseup="logEvent(event, 'Botón soltado')" 
+                                        class="w-full py-3 px-4 bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-700 text-white rounded-lg font-medium text-xs transition">
+                                    Mantén Pulsado / Suelta
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- MouseEnter vs MouseOver -->
+                        <div class="p-5 rounded-lg bg-slate-900/80 border border-slate-700 flex flex-col justify-between">
+                            <div>
+                                <div class="flex gap-2 mb-2">
+                                    <span class="text-xs font-mono px-2 py-1 bg-amber-950 text-amber-300 rounded border border-amber-700">mouseenter</span>
+                                    <span class="text-xs font-mono px-2 py-1 bg-emerald-950 text-emerald-300 rounded border border-emerald-700">mouseover</span>
+                                </div>
+                                <h3 class="font-semibold text-sm text-slate-200">Entrada del Puntero</h3>
+                                <p class="text-xs text-slate-400 mt-1">`mouseenter` sólo en el contenedor. `mouseover` también al entrar en elementos hijos.</p>
+                            </div>
+                            <div onmouseenter="logEvent(event, 'mouseenter (Padre)')" onmouseover="logEvent(event, 'mouseover (Padre o Hijos)')"
+                                 class="mt-4 p-4 bg-slate-800 border-2 border-dashed border-slate-600 rounded-lg text-center transition hover:border-amber-500">
+                                <p class="text-xs text-slate-300 pointer-events-none">Zona Padre</p>
+                                <div class="mt-2 p-2 bg-indigo-900/60 rounded text-xs text-indigo-200">
+                                    Elemento Hijo Intermedio
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MouseLeave vs MouseOut -->
+                        <div class="p-5 rounded-lg bg-slate-900/80 border border-slate-700 flex flex-col justify-between">
+                            <div>
+                                <div class="flex gap-2 mb-2">
+                                    <span class="text-xs font-mono px-2 py-1 bg-amber-950 text-amber-300 rounded border border-amber-700">mouseleave</span>
+                                    <span class="text-xs font-mono px-2 py-1 bg-emerald-950 text-emerald-300 rounded border border-emerald-700">mouseout</span>
+                                </div>
+                                <h3 class="font-semibold text-sm text-slate-200">Salida del Puntero</h3>
+                                <p class="text-xs text-slate-400 mt-1">`mouseleave` dispara solo al abandonar la caja padre. `mouseout` dispara al salir de los hijos.</p>
+                            </div>
+                            <div onmouseleave="logEvent(event, 'mouseleave (Abandonó Contenedor Padre)')" onmouseout="logEvent(event, 'mouseout (Salió de elemento)')"
+                                 class="mt-4 p-4 bg-slate-800 border-2 border-dashed border-slate-600 rounded-lg text-center transition hover:border-emerald-500">
+                                <p class="text-xs text-slate-300 pointer-events-none">Zona Padre</p>
+                                <div class="mt-2 p-2 bg-purple-900/60 rounded text-xs text-purple-200">
+                                    Elemento Hijo Intermedio
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MouseMove -->
+                        <div class="md:col-span-2 p-5 rounded-lg bg-slate-900/80 border border-slate-700">
+                            <span class="text-xs font-mono px-2 py-1 bg-indigo-950 text-indigo-300 rounded border border-indigo-700">onmousemove</span>
+                            <h3 class="font-semibold mt-2 text-sm text-slate-200">Movimiento Continuo del Ratón</h3>
+                            <p class="text-xs text-slate-400 mt-1">Dispara eventos contínuos mientras el cursor permanezca en movimiento dentro del área.</p>
+                            <div onmousemove="logEvent(event, 'Ratón moviéndose'); updateMovePos(event)" 
+                                 class="mt-4 h-24 bg-gradient-to-r from-slate-800 to-indigo-950 border border-indigo-700/50 rounded-lg flex items-center justify-center relative overflow-hidden group cursor-crosshair">
+                                <span class="text-xs text-indigo-300 font-mono z-10" id="movePosLabel">Mueve el ratón aquí dentro...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: KEYBOARD EVENTS -->
+            <section id="section-keyboard" class="tab-content hidden flex flex-col gap-6">
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-xl">
+                    <h2 class="text-xl font-bold mb-2 flex items-center gap-2 text-indigo-400">
+                        <i data-lucide="keyboard"></i> Eventos de Teclado
+                    </h2>
+                    <p class="text-slate-400 text-sm mb-6">
+                        Análisis de pulsaciones de teclado (`keydown`, `keypress`, `keyup`) y sus valores asociados (`event.key` y `event.keyCode`).
+                    </p>
+
+                    <div class="space-y-6">
+                        <!-- Key events test input -->
+                        <div class="p-5 rounded-lg bg-slate-900/80 border border-slate-700">
+                            <label class="block text-xs font-semibold text-slate-300 mb-2">
+                                Campo de Prueba de Teclado:
+                            </label>
+                            <input type="text" 
+                                   id="keyInput"
+                                   placeholder="Escribe algo aquí para probar eventos..." 
+                                   onkeydown="handleKey(event, 'keydown')" 
+                                   onkeypress="handleKey(event, 'keypress')" 
+                                   onkeyup="handleKey(event, 'keyup')"
+                                   class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 text-sm">
+                            
+                            <!-- Key Dashboard Telemetry -->
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+                                <div class="bg-slate-800 p-3 rounded border border-slate-700">
+                                    <span class="text-[10px] uppercase tracking-wider text-slate-400">Último Evento</span>
+                                    <p class="text-sm font-mono text-indigo-400 font-bold" id="keyLastEvent">-</p>
+                                </div>
+                                <div class="bg-slate-800 p-3 rounded border border-slate-700">
+                                    <span class="text-[10px] uppercase tracking-wider text-slate-400">Tecla (`key`)</span>
+                                    <p class="text-sm font-mono text-emerald-400 font-bold" id="keyVal">-</p>
+                                </div>
+                                <div class="bg-slate-800 p-3 rounded border border-slate-700">
+                                    <span class="text-[10px] uppercase tracking-wider text-slate-400">Código (`keyCode`)</span>
+                                    <p class="text-sm font-mono text-amber-400 font-bold" id="keyCodeVal">-</p>
+                                </div>
+                                <div class="bg-slate-800 p-3 rounded border border-slate-700">
+                                    <span class="text-[10px] uppercase tracking-wider text-slate-400">Código Físico</span>
+                                    <p class="text-sm font-mono text-cyan-400 font-bold" id="keyPhysical">-</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Special Pattern: Exit on Blur or Enter (KeyCode 13) -->
+                        <div class="p-5 rounded-lg bg-slate-900/80 border border-slate-700">
+                            <span class="text-xs font-mono px-2 py-1 bg-amber-950 text-amber-300 rounded border border-amber-700">Patrón Combinado: Enter (13) + Blur</span>
+                            <h3 class="font-semibold mt-2 text-sm text-slate-200">Acción al pulsar Enter o perder el Foco</h3>
+                            <p class="text-xs text-slate-400 mt-1 mb-3">
+                                Según la documentación del curso, es habitual combinar `onblur` con `onkeypress` (`event.keyCode == 13`) para procesar información.
+                            </p>
+
+                            <div class="flex gap-2">
+                                <input type="text" 
+                                       placeholder="Presiona Enter o pincha fuera..." 
+                                       onblur="ejecutarAccionCampo(this, 'Blur (Perdió el foco)')" 
+                                       onkeypress="if(event.keyCode === 13) { ejecutarAccionCampo(this, 'Enter Presionado (keyCode 13)'); }"
+                                       class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div id="comboOutput" class="mt-3 text-xs font-mono text-amber-400 min-h-[20px]"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: FORM & HTML EVENTS -->
+            <section id="section-forms" class="tab-content hidden flex flex-col gap-6">
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-xl">
+                    <h2 class="text-xl font-bold mb-2 flex items-center gap-2 text-indigo-400">
+                        <i data-lucide="file-text"></i> Eventos de Formularios y HTML
+                    </h2>
+                    <p class="text-slate-400 text-sm mb-6">
+                        Demostración de los eventos del ciclo de vida de los controles HTML, incluyendo foco, cambios y prevención de envíos.
+                    </p>
+
+                    <form id="demoForm" onsubmit="return handleFormSubmit(event)" onreset="return handleFormReset(event)" class="space-y-4">
+                        
+                        <!-- Focus & Blur & Change -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 bg-slate-900/80 rounded-lg border border-slate-700">
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">
+                                    `onfocus` y `onblur`
+                                </label>
+                                <input type="text" 
+                                       name="nombre"
+                                       placeholder="Haz clic dentro y fuera..." 
+                                       onfocus="logEvent(event, 'Foco ganado (focus)')" 
+                                       onblur="logEvent(event, 'Foco perdido (blur)')"
+                                       class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            </div>
+
+                            <div class="p-4 bg-slate-900/80 rounded-lg border border-slate-700">
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">
+                                    `onchange` (Al modificar y perder foco)
+                                </label>
+                                <select onchange="logEvent(event, 'Valor cambiado a: ' + this.value)" 
+                                        class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
+                                    <option value="Opción 1">Opción 1</option>
+                                    <option value="Opción 2">Opción 2</option>
+                                    <option value="Opción 3">Opción 3</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Select event -->
+                        <div class="p-4 bg-slate-900/80 rounded-lg border border-slate-700">
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">
+                                `onselect` (Selección de texto)
+                            </label>
+                            <input type="text" 
+                                   value="Selecciona un fragmento de este texto con el ratón..." 
+                                   onselect="logEvent(event, 'Texto seleccionado en la caja')"
+                                   class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-xs text-slate-200 focus:outline-none">
+                        </div>
+
+                        <!-- Submit & Reset with Return False/Confirm -->
+                        <div class="p-5 bg-slate-900 rounded-lg border border-slate-700">
+                            <h4 class="text-sm font-semibold text-slate-200 mb-2">Control de Formulario (`onsubmit` / `onreset`)</h4>
+                            <p class="text-xs text-slate-400 mb-4">
+                                Los eventos de formulario pueden retornar <code class="text-rose-400">false</code> o usar <code class="text-rose-400">confirm()</code> para cancelar el envío o el reseteo.
+                            </p>
+
+                            <div class="flex flex-wrap gap-3">
+                                <button type="submit" 
+                                        class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-xs font-medium transition">
+                                    Enviar Formulario (onsubmit)
+                                </button>
+                                <button type="reset" 
+                                        class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded text-xs font-medium transition">
+                                    Restablecer Formulario (onreset)
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Global Window HTML Events -->
+                    <div class="p-5 bg-slate-900/90 rounded-lg border border-slate-700 mt-4">
+                        <h4 class="text-sm font-semibold text-slate-200 mb-2">Eventos Globales del Documento / Ventana</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                            <div class="p-3 bg-slate-800 rounded border border-slate-700">
+                                <span class="font-mono text-emerald-400 font-bold block">onload</span>
+                                <span class="text-slate-400">Página cargada completamente.</span>
+                            </div>
+                            <div class="p-3 bg-slate-800 rounded border border-slate-700">
+                                <span class="font-mono text-amber-400 font-bold block">onresize</span>
+                                <span class="text-slate-400">Redimensiona la ventana actual.</span>
+                            </div>
+                            <div class="p-3 bg-slate-800 rounded border border-slate-700">
+                                <span class="font-mono text-rose-400 font-bold block">onunload</span>
+                                <span class="text-slate-400">Abandona o cierra la ventana.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: MOUSE COORDINATES -->
+            <section id="section-coords" class="tab-content hidden flex flex-col gap-6">
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-xl">
+                    <h2 class="text-xl font-bold mb-2 flex items-center gap-2 text-indigo-400">
+                        <i data-lucide="crosshair"></i> Inspector de Coordenadas del Ratón
+                    </h2>
+                    <p class="text-slate-400 text-sm mb-4">
+                        El objeto <code class="text-indigo-300">event</code> captura la posición del puntero en 3 sistemas de referencia distintos.
+                    </p>
+
+                    <!-- Interactive Area for Coords -->
+                    <div id="coordTrackArea" 
+                         onmousemove="actualizarCoordenadas(event)" 
+                         onclick="logEvent(event, 'Coordenadas capturadas al hacer clic')"
+                         class="h-48 bg-slate-950 border-2 border-dashed border-indigo-500/40 rounded-xl flex flex-col items-center justify-center cursor-crosshair relative overflow-hidden group">
+                        
+                        <div class="text-center pointer-events-none">
+                            <i data-lucide="mouse-pointer" class="w-8 h-8 text-indigo-400 mx-auto mb-2 animate-bounce"></i>
+                            <p class="text-sm font-semibold text-indigo-200">Mueve el ratón o haz clic dentro de este panel</p>
+                            <p class="text-xs text-slate-500">Se calcularán automáticamente clientX/Y, screenX/Y y pageX/Y</p>
+                        </div>
+                    </div>
+
+                    <!-- Coords Grid Output -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                        <!-- Client X/Y -->
+                        <div class="p-4 bg-slate-900/90 rounded-xl border border-indigo-900/50">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs font-semibold text-indigo-400">Respecto al Navegador</span>
+                                <span class="text-[10px] font-mono bg-indigo-950 text-indigo-300 px-2 py-0.5 rounded">clientX / clientY</span>
+                            </div>
+                            <div class="text-2xl font-mono font-bold text-slate-100" id="coordClient">X: 0 | Y: 0</div>
+                            <p class="text-[11px] text-slate-500 mt-2">Origen (0,0): Esquina superior izquierda del viewport visible.</p>
+                        </div>
+
+                        <!-- Screen X/Y -->
+                        <div class="p-4 bg-slate-900/90 rounded-xl border border-emerald-900/50">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs font-semibold text-emerald-400">Respecto a la Pantalla</span>
+                                <span class="text-[10px] font-mono bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded">screenX / screenY</span>
+                            </div>
+                            <div class="text-2xl font-mono font-bold text-slate-100" id="coordScreen">X: 0 | Y: 0</div>
+                            <p class="text-[11px] text-slate-500 mt-2">Origen (0,0): Esquina superior izquierda del monitor físico.</p>
+                        </div>
+
+                        <!-- Page X/Y -->
+                        <div class="p-4 bg-slate-900/90 rounded-xl border border-amber-900/50">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs font-semibold text-amber-400">Respecto a la Página</span>
+                                <span class="text-[10px] font-mono bg-amber-950 text-amber-300 px-2 py-0.5 rounded">pageX / pageY</span>
+                            </div>
+                            <div class="text-2xl font-mono font-bold text-slate-100" id="coordPage">X: 0 | Y: 0</div>
+                            <p class="text-[11px] text-slate-500 mt-2">Incluye scroll. Fallback IE: <code class="text-slate-400">clientX + scrollLeft</code></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: ADD EVENT LISTENER VS ONCLICK -->
+            <section id="section-listeners" class="tab-content hidden flex flex-col gap-6">
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-xl">
+                    <h2 class="text-xl font-bold mb-2 flex items-center gap-2 text-indigo-400">
+                        <i data-lucide="layers"></i> `addEventListener()` vs Modelo Básico
+                    </h2>
+                    <p class="text-slate-400 text-sm mb-6">
+                        El modelo avanzado permite asociar múltiples manejadores a un mismo evento y eliminarlos en tiempo de ejecución con `removeEventListener()`.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Multi-listener Test Box -->
+                        <div class="p-5 bg-slate-900/90 rounded-xl border border-slate-700 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-200 mb-2">Laboratorio `addEventListener()`</h3>
+                                <p class="text-xs text-slate-400 mb-4">
+                                    Este botón tiene adjuntadas dos funciones independientes: <code class="text-indigo-300">funcionUna()</code> y <code class="text-indigo-300">funcionOtra()</code>.
+                                </p>
+                            </div>
+
+                            <div class="space-y-3">
+                                <button id="btnMultiListener" class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-medium rounded-lg text-xs transition">
+                                    Ejecutar Listeners Múltiples
+                                </button>
+                                <button id="btnRemoveListener" class="w-full py-2 px-4 bg-rose-950 hover:bg-rose-900 text-rose-300 border border-rose-800 rounded-lg text-xs font-medium transition flex items-center justify-center gap-2">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i> Remover funcionOtra con `removeEventListener`
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Basic Model vs Advanced Code Showcase -->
+                        <div class="p-5 bg-slate-900/90 rounded-xl border border-slate-700 font-mono text-xs">
+                            <h3 class="font-sans font-bold text-sm text-slate-200 mb-2">Comparativa de Código</h3>
+                            
+                            <div class="mb-4">
+                                <span class="text-slate-400 font-sans block mb-1">Modelo Básico (Sobrescribe si hay varios):</span>
+                                <pre class="bg-slate-950 p-3 rounded border border-slate-800 text-amber-300 overflow-x-auto">
+elem.onclick = funcionUna;
+elem.onclick = funcionOtra; // Cancela la anterior</pre>
+                            </div>
+
+                            <div>
+                                <span class="text-slate-400 font-sans block mb-1">Modelo Avanzado (Acumulativo y Removible):</span>
+                                <pre class="bg-slate-950 p-3 rounded border border-slate-800 text-emerald-300 overflow-x-auto">
+elem.addEventListener("click", funcionUna);
+elem.addEventListener("click", funcionOtra);
+// Remoción posterior:
+elem.removeEventListener("click", funcionOtra);</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: THIS AND EVENT OBJECT -->
+            <section id="section-this-event" class="tab-content hidden flex flex-col gap-6">
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-xl">
+                    <h2 class="text-xl font-bold mb-2 flex items-center gap-2 text-indigo-400">
+                        <i data-lucide="code"></i> Objeto `event` y Variable `this`
+                    </h2>
+                    <p class="text-slate-400 text-sm mb-6">
+                        Uso de la variable de ámbito <code class="text-amber-300">this</code> (referencia al elemento actual) y modificación dinámica de estilos DOM.
+                    </p>
+
+                    <!-- Interactive Style & Property Modifiers -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        
+                        <!-- Box 1: Hover Style Changer -->
+                        <div class="p-5 bg-slate-900 rounded-xl border border-slate-700">
+                            <span class="text-xs font-mono text-indigo-400">this.style.backgroundColor</span>
+                            <h3 class="font-bold text-sm text-slate-200 mt-1 mb-2">Cambio de Color al Sobrevolar</h3>
+                            
+                            <div style="background-color: #1e293b;" 
+                                 onmouseover="this.style.backgroundColor='#3730a3'; logEvent(event, 'Cambiado background a Indigo via this')" 
+                                 onmouseout="this.style.backgroundColor='#1e293b'; logEvent(event, 'Restaurado background via this')" 
+                                 class="p-6 rounded-lg border border-slate-700 text-center transition-colors cursor-pointer">
+                                <p class="text-xs text-slate-200">Pasa el ratón por aquí para cambiar el fondo dinámicamente</p>
+                            </div>
+                        </div>
+
+                        <!-- Box 2: Toggle Border Switch -->
+                        <div class="p-5 bg-slate-900 rounded-xl border border-slate-700">
+                            <span class="text-xs font-mono text-emerald-400">resalta(this) / this.style.borderColor</span>
+                            <h3 class="font-bold text-sm text-slate-200 mt-1 mb-2">Alternar Borde por Función</h3>
+
+                            <div id="boxToggleBorder" 
+                                 style="border-color: #475569;"
+                                 onmouseover="resalta(this)" 
+                                 onmouseout="resalta(this)"
+                                 class="p-6 rounded-lg border-2 text-center transition-colors cursor-pointer">
+                                <p class="text-xs text-slate-200">Pasa por encima para cambiar el color del borde</p>
+                            </div>
+                        </div>
+
+                        <!-- Box 3: Inspecting Name Property -->
+                        <div class="p-5 bg-slate-900 rounded-xl border border-slate-700 md:col-span-2">
+                            <span class="text-xs font-mono text-amber-400">quienClica(this) -> this.name</span>
+                            <h3 class="font-bold text-sm text-slate-200 mt-1 mb-2">Inspección del Atributo `name`</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <input type="button" name="Caja Alfa" value="Caja Alfa" onclick="quienClica(this)" class="py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 rounded text-xs cursor-pointer">
+                                <input type="button" name="Caja Beta" value="Caja Beta" onclick="quienClica(this)" class="py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 rounded text-xs cursor-pointer">
+                                <input type="button" name="Caja Gamma" value="Caja Gamma" onclick="quienClica(this)" class="py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 rounded text-xs cursor-pointer">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Real-Time Event Console (Sticky Bottom / Drawer) -->
+    <footer class="bg-slate-950 border-t border-slate-800 p-4 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col gap-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2 text-xs font-bold text-indigo-400 uppercase tracking-wider">
+                    <i data-lucide="terminal" class="w-4 h-4"></i> Consola Log de Eventos en Tiempo Real
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="clearConsole()" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs font-medium transition flex items-center gap-1">
+                        <i data-lucide="trash" class="w-3 h-3"></i> Limpiar Log
+                    </button>
+                </div>
+            </div>
+
+            <!-- Console Monitor Output Box -->
+            <div id="consoleLog" class="h-36 bg-slate-900 border border-slate-800 rounded-lg p-3 font-mono text-xs overflow-y-auto space-y-1.5 text-slate-300">
+                <div class="text-slate-500 italic">[Consola iniciada - Interactúa con la página para ver el registro de eventos]</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Modal Replacement for alert() -->
+    <div id="customModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 max-w-sm w-full shadow-2xl animate-fade-in">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="p-2 bg-indigo-600/20 text-indigo-400 rounded-lg">
+                    <i data-lucide="info" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-bold text-slate-100" id="modalTitle">Notificación</h3>
+            </div>
+            <p class="text-xs text-slate-300 mb-5 leading-relaxed" id="modalMessage">Mensaje informativo de eventos.</p>
+            <button onclick="closeModal()" class="w-full py-2 px-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-medium transition">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Global Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            setupEventListenersLab();
+            
+            // Register global event handlers as described in documentation
+            window.onload = () => {
+                logConsole('WINDOW_LOAD', 'window', 'La página web se ha cargado completamente (onload).');
+            };
+            window.onresize = () => {
+                logConsole('WINDOW_RESIZE', 'window', `Ventana redimensionada: ${window.innerWidth}x${window.innerHeight}`);
+            };
+        });
+
+        // Tab Switcher Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-lg', 'shadow-indigo-600/30');
+                btn.classList.add('text-slate-400', 'hover:text-slate-200');
+            });
+
+            document.getElementById(`section-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-lg', 'shadow-indigo-600/30');
+            activeBtn.classList.remove('text-slate-400');
+        }
+
+        // Custom Console Logger
+        function logConsole(eventType, targetName, detail = '') {
+            const consoleEl = document.getElementById('consoleLog');
+            const now = new Date();
+            const timeStr = now.toTimeString().split(' ')[0] + '.' + String(now.getMilliseconds()).padStart(3, '0');
+
+            const entry = document.createElement('div');
+            entry.className = 'flex flex-wrap items-start gap-2 border-b border-slate-800/60 pb-1 event-flash';
+            
+            entry.innerHTML = `
+                <span class="text-slate-500 text-[10px]">${timeStr}</span>
+                <span class="font-bold text-indigo-400 font-mono text-[11px]">[${eventType}]</span>
+                <span class="text-emerald-400 font-mono text-[11px]">&lt;${targetName}&gt;</span>
+                <span class="text-slate-300 text-[11px]">${detail}</span>
+            `;
+
+            consoleEl.insertBefore(entry, consoleEl.firstChild);
+        }
+
+        function clearConsole() {
+            document.getElementById('consoleLog').innerHTML = '<div class="text-slate-500 italic">[Consola limpiada]</div>';
+        }
+
+        // Event Helper for Inline Callbacks
+        function logEvent(e, detail = '') {
+            const target = e.target.tagName.toLowerCase() + (e.target.id ? `#${e.target.id}` : '');
+            logConsole(e.type, target, detail);
+        }
+
+        // Mouse move telemetry
+        function updateMovePos(e) {
+            const label = document.getElementById('movePosLabel');
+            label.textContent = `Posición interna -> X: ${e.offsetX}px | Y: ${e.offsetY}px`;
+        }
+
+        // Keyboard Event Telemetry
+        function handleKey(e, type) {
+            logEvent(e, `Tecla: '${e.key}' | Code: ${e.keyCode}`);
+            document.getElementById('keyLastEvent').textContent = type;
+            document.getElementById('keyVal').textContent = e.key === ' ' ? 'Space' : e.key;
+            document.getElementById('keyCodeVal').textContent = e.keyCode || e.which;
+            document.getElementById('keyPhysical').textContent = e.code;
+        }
+
+        function ejecutarAccionCampo(elem, motivo) {
+            const output = document.getElementById('comboOutput');
+            output.textContent = `✓ Accion ejecutada por ${motivo}. Valor actual: "${elem.value}"`;
+            logConsole('COMBO_KEY_BLUR', elem.tagName, motivo);
+        }
+
+        // Form Submit & Reset Event Controllers
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            logConsole('onsubmit', 'form', 'Formulario capturado');
+            showModal('Envío de Formulario', 'Se ha activado el evento `onsubmit`. La acción por defecto se canceló para evitar recarga.');
+            return false;
+        }
+
+        function handleFormReset(e) {
+            logConsole('onreset', 'form', 'Intento de reinicio de formulario');
+            showModal('Reinicio de Formulario', 'Se ha activado el evento `onreset`. El formulario ha restaurado sus valores por defecto.');
+        }
+
+        // Mouse Coordinates Inspector Calculation
+        function actualizarCoordenadas(e) {
+            // Client Coords
+            const clientX = e.clientX;
+            const clientY = e.clientY;
+            document.getElementById('coordClient').textContent = `X: ${clientX} | Y: ${clientY}`;
+
+            // Screen Coords
+            const screenX = e.screenX;
+            const screenY = e.screenY;
+            document.getElementById('coordScreen').textContent = `X: ${screenX} | Y: ${screenY}`;
+
+            // Page Coords (with IE fallback calculation logic from RA5 doc)
+            let pageX, pageY;
+            if (isNaN(e.pageX) || e.pageX === undefined) {
+                pageX = e.clientX + (document.body.scrollLeft || document.documentElement.scrollLeft);
+                pageY = e.clientY + (document.body.scrollTop || document.documentElement.scrollTop);
+            } else {
+                pageX = e.pageX;
+                pageY = e.pageY;
+            }
+            document.getElementById('coordPage').textContent = `X: ${pageX} | Y: ${pageY}`;
+        }
+
+        // addEventListener vs onclick Laboratory Implementation
+        function setupEventListenersLab() {
+            const btnMulti = document.getElementById('btnMultiListener');
+            const btnRemove = document.getElementById('btnRemoveListener');
+
+            function funcionUna(e) {
+                logConsole('click (Listener 1)', 'btnMultiListener', 'Ejecutada funcionUna');
+                showModal('EventListener #1', 'Hola, soy funcionUna y me ejecuto primero.');
+            }
+
+            function funcionOtra(e) {
+                logConsole('click (Listener 2)', 'btnMultiListener', 'Ejecutada funcionOtra');
+                showModal('EventListener #2', 'Hola, soy funcionOtra y me ejecuto después.');
+            }
+
+            // Attach multiple listeners
+            btnMulti.addEventListener('click', funcionUna);
+            btnMulti.addEventListener('click', funcionOtra);
+
+            // Remove listener on demand
+            btnRemove.addEventListener('click', () => {
+                btnMulti.removeEventListener('click', funcionOtra);
+                logConsole('removeEventListener', 'btnMultiListener', 'Se ha eliminado funcionOtra');
+                showModal('Remoción Exitosa', 'Se ha eliminado funcionOtra. Ahora solo funcionUna se ejecutará al pulsar el botón.');
+            });
+        }
+
+        // Function examples from RA5 documentation
+        function quienClica(elemento) {
+            logConsole('onclick', elemento.name, `Atributo name = ${elemento.name}`);
+            showModal('Inspección variable this', `Clic ejecutado en el elemento con name: "${elemento.name}"`);
+        }
+
+        function resalta(elemento) {
+            // Switch style borderColor between silver and black/indigo as in Example 5
+            if (elemento.style.borderColor === 'rgb(99, 102, 241)' || elemento.style.borderColor === 'indigo') {
+                elemento.style.borderColor = '#475569';
+                logConsole('onmouseover/out', 'div', 'Borde restaurado a Slate');
+            } else {
+                elemento.style.borderColor = 'rgb(99, 102, 241)';
+                logConsole('onmouseover/out', 'div', 'Borde resaltado a Indigo');
+            }
+        }
+
+        // Modal Helpers (Replaces forbidden alert/confirm)
+        function showModal(title, msg) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = msg;
+            document.getElementById('customModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <script type="text/javascript">
+        // Declaración de la variable global para almacenar la referencia a la ventana emergente
+        let mia;
+
+        // Función para abrir la ventana y escribir contenido en ella
+        function abre_mia() {
+            // Abre una nueva ventana sin URL (''), con el nombre 'miamia' y unas dimensiones/posición iniciales
+            // 'top=0,left=0' la coloca en la esquina superior izquierda de la pantalla
+            mia = window.open('', 'miamia', 'width=200,height=200,top=0,left=0');
+
+            // Escribe un párrafo dentro del documento HTML de la nueva ventana
+            mia.document.write("<p>Esta es mi ventana</p>");
+
+            // Agrega un botón que, al hacer clic, ejecuta window.close() para cerrar la propia ventana desde dentro
+            mia.document.write('<input type="button" value="Cerrar" onClick="window.close()">');
+
+            // Cierra el flujo de escritura del documento (necesario para que se renderice correctamente)
+            mia.document.close();
+        }
+
+        // Función para cerrar la ventana desde la página principal
+        function cerrar_mia() {
+            mia.close(); // Cierra la ventana emergente almacenada en la variable 'mia'
+        }
+
+        // Función para aumentar el ancho de la ventana de forma relativa
+        function agrandar_mia() {
+            mia.resizeBy(50, 0); // Suma 50px de ancho y mantiene la altura actual (+0px)
+        }
+
+        // Función para cambiar las dimensiones de la ventana a un tamaño fijo
+        function mia_600() {
+            mia.resizeTo(600, 600); // Redimensiona la ventana a un tamaño exacto de 600x600 píxeles
+        }
+
+        // Función para desplazar la ventana de forma relativa a su posición actual
+        function mia_mueve1() {
+            mia.moveBy(25, 25); // Mueve la ventana 25px a la derecha y 25px hacia abajo desde donde esté
+        }
+
+        // Función para trasladar la ventana a una coordenada absoluta de la pantalla
+        function mia_mueve2() {
+            alert("muevo"); // Muestra una alerta informativa antes de realizar el movimiento
+            mia.moveTo(200, 100); // Mueve la ventana a 200px desde la izquierda y 100px desde la parte superior
+        }
+
+    </script>
+</head>
+
+<body>
+    <input type="button" value="Abrir una mia" onclick="abre_mia()"> <br>
+    <input type="button" value="Cerrar mia" onclick="cerrar_mia()"> <br>
+    <input type="button" value="Mia mas grande" onclick="agrandar_mia()"> <br>
+    <input type="button" value="Mia a 600" onclick="mia_600()"> <br>
+    <input type="button" value="Mueve Mia un paso" onclick="mia_mueve1()"> <br>
+    <input type="button" value="Mueve Mia abajo" onclick="mia_mueve2()"> <br>
+</body>
+
+</html>
