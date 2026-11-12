@@ -31,28 +31,60 @@
 		function validar() {
 
 		}
-		function cambiarColor(e, elemento) {
-			if (e.type === 'focus' || e.type === 'mouseenter') {
-				elemento.style.backgroundColor = 'beige';
-			} else if (e.type === 'blur' || e.type === 'mouseleave') {
-				// Solo quita el fondo si NO tiene el foco ni el ratón encima
-				if (document.activeElement !== elemento && !elemento.matches(':hover')) {
-					elemento.style.backgroundColor = '';
-				}
+		function cambiarColor(e) {
+			color = e.style.backgroundColor;
+			console.log(color)
+			if (!color)
+				e.style.backgroundColor = 'beige'
+			else {
+				if (validado)
+					e.style.backgroundColor = '';
 			}
 		}
 		function validarNomApel(e) {
-
+			valor = e.value
+			regex = /[a-z]/g
+			if (!regex.test(valor))
+				return false
+			cambiarColor(e, true)
+			return true
 		}
+
 		function validarFecha(e) {
+			valor = e.value
+			fecha = new Date(valor)
+			hoy = new Date()
+			if (fecha < hoy) {
+				elemento.style.backgroundColor = "";
+				return false
+			}
 
+			cambiarColor(e, true)
+			return true
 		}
+
 		function calcularEdad(e) {
 
 		}
-		function validarDNI(e) {
 
+		function validarCarnet(e) {
+			valor = e.value
+			regex = /[a-z]/g
+			if (!regex.test(valor))
+				return false
+			cambiarColor(e, true)
+			return true
 		}
+
+		function validarDNI(e) {
+			valor = e.value
+			regex = /[a-z]/g
+			if (!regex.test(valor))
+				return false
+			cambiarColor(e, true)
+			return true
+		}
+
 		function calcularRenovar(e) {
 
 		}
@@ -66,22 +98,24 @@
 		<div>
 			<fieldset>
 				<legend>DATOS SOCIO</legend>
-				Nombre &nbsp;&nbsp;<input type="text" id="nom" size=30 onfocus="cambiarColor(event, this)"
-					onblur="cambiarColor(event, this)" onmouseenter="cambiarColor(event, this)"
-					onmouseleave="cambiarColor(event, this)" onchange=" ">
-				<br><br>Apellidos <input type="text" id="ape" size=30 onfocus="cambiarColor(event, this)" onchange=" ">
-				<br><br>Fecha Nacimiento <input type="date" id=fecnac size=13 onfocus="cambiarColor(event, this)"
-					onchange=" ">&nbsp;&nbsp; Edad
-				<input type="text" size=4 id="edad" readonly onfocus="cambiarColor(event, this)">
+				Nombre &nbsp;&nbsp;<input type="text" id="nom" size=30 onfocus="cambiarColor(this)"
+					onchange="validarNomApel(this)">
+				<br><br>Apellidos <input type="text" id="ape" size=30 onfocus="cambiarColor(this)"
+					onchange="validarNomApel(this)">
+				<br><br>Fecha Nacimiento
+				<input type="date" id=fecnac size=13 onfocus="cambiarColor(this)"
+					onchange="validarFecha(this)">&nbsp;&nbsp; Edad
+				<input type="text" size=4 id="edad" readonly">
 			</fieldset>
 			<br>
 			<fieldset>
 				<legend>DATOS CARNET CONDUCIR </legend>
-				Num Carnet <input type="text" id="carnet" size="15" onfocus="cambiarColor(event, this)" onchange=" ">
+				Num Carnet <input type="text" id="carnet" size="15" onfocus="cambiarColor(this)"
+					onchange="validarCarnet(this)">
 				&nbsp;&nbsp;
-				Desde <input type="date" size=13 id="desde" onfocus="cambiarColor(event, this)" onchange=" ">
+				Desde <input type="date" size=13 id="desde" onfocus="cambiarColor(this)" onchange="validarFecha(this)">
 				&nbsp;&nbsp;
-				Renovar <input type="text" size=13 id="renovar" onfocus="cambiarColor(event, this)" readonly>
+				Renovar <input type="text" size=13 id="renovar" readonly>
 				<input type="button" value="CONTRATAR" onclick="validar()"> <br><br>
 		</div>
 	</form>

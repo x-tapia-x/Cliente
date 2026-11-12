@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Club del Automóvil - Alta Nuevo Socio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        legend {
+            color: #c8102e;
+            font-weight: bold;
+        }
+        fieldset {
+            margin-bottom: 15px;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>CLUB DEL AUTOMÓVIL</h1>
+    <h3>ALTA NUEVO SOCIO</h3>
+
+    <form id="formularioSocio">
+        <div>
+            <fieldset>
+                <legend>DATOS SOCIO</legend>
+                Nombre &nbsp;&nbsp;<input type="text" id="nom" size="30" onfocus="cambiarColor(this)" onchange="validarNomApel(this)">
+                <br><br>
+                Apellidos <input type="text" id="ape" size="30" onfocus="cambiarColor(this)" onchange="validarNomApel(this)">
+                <br><br>
+                Fecha Nacimiento
+                <input type="date" id="fecnac" size="13" onfocus="cambiarColor(this)" onchange="if(validarFecha(this)) calcularEdad(this)">&nbsp;&nbsp; 
+                Edad
+                <input type="text" size="4" id="edad" readonly>
+            </fieldset>
+            <br>
+            <fieldset>
+                <legend>DATOS CARNET CONDUCIR</legend>
+                Nº Carnet <input type="text" id="carnet" size="15" onfocus="cambiarColor(this)" onchange="validarCarnet(this)">
+                &nbsp;&nbsp;
+                Desde <input type="date" size="13" id="desde" onfocus="cambiarColor(this)" onchange="if(validarFecha(this)) calcularRenovacion(this)">
+                &nbsp;&nbsp;
+                Renovar <input type="text" size="13" id="renovar" readonly>
+                &nbsp;&nbsp;
+                <input type="button" value="CONTRATAR" onclick="validar()">
+            </fieldset>
+        </div>
+    </form>
+
+    <script>
+        // Apartado a: Cambiar color a beige al recibir el foco
+        function cambiarColor(elemento) {
+            elemento.style.backgroundColor = "beige";
+        }
+
+        // Apartado b: Validar Nombre y Apellidos (mínimo 2 letras al inicio, resto letras o espacios)
+        function validarNomApel(elemento) {
+            // Expresión regular: empieza por 2 letras (incluyendo tildes y ñ), seguido de 0 o más letras o espacios
+            const regex = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ]{2}[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]*$/;
+            const valor = elemento.value.trim();
+
+            if (regex.test(valor)) {
+                elemento.style.backgroundColor = "white";
+                return true;
+            } else {
+                elemento.style.backgroundColor = "lightcoral"; // Indicador visual de error
+                alert("Error: El campo debe empezar por al menos dos letras y contener solo letras y espacios.");
+                return false;
+            }
+        }
+
+        // Apartado c: Validar que la fecha sea anterior a la fecha actual del sistema
+        function validarFecha(elemento) {
+            if (!elemento.value) return false;
+
+            const fechaIntroducida = new Date(elemento.value);
+            const hoy = new Date();
+            // Ponemos las horas a 0 para comparar únicamente año, mes y día
+            hoy.setHours(0, 0, 0, 0);
+            fechaIntroducida.setHours(0, 0, 0, 0);
+
+            if (fechaIntroducida < hoy) {
+                elemento.style.backgroundColor = "white";
+                return true;
+            } else {
+                elemento.style.backgroundColor = "lightcoral";
+                alert("Error: La fecha debe ser anterior a la fecha actual.");
+                return false;
+            }
+        }
+
+        // Apartado d: Validar Nº Carnet (de 6 a 8 dígitos seguidos de una letra mayúscula)
+        function validarCarnet(elemento) {
+            const regex = /^\d{6,8}[A-Z]$/;
+            const valor = elemento.value.trim();
+
+            if (regex.test(valor)) {
+                elemento.style.backgroundColor = "white";
+                return true;
+            } else {
+                elemento.style.backgroundColor = "lightcoral";
+                alert("Error: El Nº de Carnet debe tener entre 6 y 8 dígitos seguidos de una letra mayúscula.");
+                return false;
+            }
+        }
+
+        // Apartado e: Calcular edad y comprobar rango [18 - 65]
+        function calcularEdad(elemento) {
+            const campoEdad = document.getElementById("edad");
+            const fechaNac = new Date(elemento.value);
+            const hoy = new Date();
+
+            let edad = hoy.getFullYear() - fechaNac.getFullYear();
+            const mes = hoy.getMonth() - fechaNac.getMonth();
+
+            // Ajustar si aún no ha cumplido años en el año actual
+            if (mes < 0 || (mes === 0 && hoy.getDate() < fechaNac.getDate())) {
+                edad--;
+            }
+
+            if (edad < 18 || edad > 65) {
+                elemento.style.backgroundColor = "lightcoral";
+                campoEdad.value = "";
+                alert("Error: La edad debe estar comprendida entre 18 y 65 años (Edad calculada: " + edad + ").");
+                return false;
+            } else {
+                elemento.style.backgroundColor = "white";
+                campoEdad.value = edad;
+                return true;
+            }
+        }
+
+        // Apartado f: Calcular fecha de renovación (+10 años)
+        function calcularRenovacion(elemento) {
+            const campoRenovar = document.getElementById("renovar");
+            const partesFecha = elemento.value.split("-"); // Formato yyyy-mm-dd
+            
+            const anioRenovacion = parseInt(partesFecha[0]) + 10;
+            const mes = partesFecha[1];
+            const dia = partesFecha[2];
+
+            // Se muestra en formato yyyy-mm-dd para mantener coherencia con el placeholder
+            campoRenovar.value = `${anioRenovacion}-${mes}-${dia}`;
+        }
+
+        // Apartado g: Validación global al pulsar CONTRATAR
+        function validar() {
+            const idsObligatorios = ["nom", "ape", "fecnac", "carnet", "desde"];
+            let hayVacios = false;
+
+            // i. Primera pasada: comprobar que todos los campos están rellenos
+            for (let id of idsObligatorios) {
+                const input = document.getElementById(id);
+                if (input.value.trim() === "") {
+                    input.style.backgroundColor = "orange";
+                    hayVacios = true;
+                }
+            }
+
+            if (hayVacios) {
+                alert("Por favor, rellene todos los campos marcados en naranja.");
+                return; // No se hace nada más
+            }
+
+            // ii. Segunda pasada: ejecutar todas las validaciones si están rellenos
+            const nomValido = validarNomApel(document.getElementById("nom"));
+            const apeValido = validarNomApel(document.getElementById("ape"));
+            
+            const fecnacInput = document.getElementById("fecnac");
+            const fecnacValida = validarFecha(fecnacInput) && calcularEdad(fecnacInput);
+            
+            const carnetValido = validarCarnet(document.getElementById("carnet"));
+            
+            const desdeInput = document.getElementById("desde");
+            const desdeValida = validarFecha(desdeInput);
+            if (desdeValida) {
+                calcularRenovacion(desdeInput);
+            }
+
+            if (nomValido && apeValido && fecnacValida && carnetValido && desdeValida) {
+                alert("¡Formulario válido! Alta de socio procesada correctamente.");
+            }
+        }
+    </script>
+</body>
+</html>
