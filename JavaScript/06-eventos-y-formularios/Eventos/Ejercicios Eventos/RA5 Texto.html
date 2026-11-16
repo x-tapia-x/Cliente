@@ -6,15 +6,11 @@
        <meta http-equiv="X-UA-Compatible" content="IE=edge">
        <title>CAMBIAR TEXTO</title>
        <link rel="stylesheet" href="main.css">
-
-
-       <script>
-       </script>
 </head>
 
 <body>
        <div id="controles">Tamaño del texto
-              <select id="tamanyo">
+              <select id="tamanyo" onchange="cambiarTamaño(this)">
                      <option value="8">8</option>
                      <option value="10">10</option>
                      <option value="12">12</option>
@@ -24,7 +20,7 @@
               </select>
 
               Tipo de texto
-              <select id="tipo">
+              <select id="tipo" onchange="cambiarFuente(this)">
                      <option value="arial">arial</option>
                      <option value="verdana">verdana</option>
                      <option value="geneva">geneva</option>
@@ -32,7 +28,7 @@
               </select>
 
               Color del texto
-              <select id="color">
+              <select id="color" onchange="cambiarColor(this)">
                      <option value="#000000">negro</option>
                      <option value="#CCCCCC">gris</option>
                      <option value="#6699FF">azul</option>
@@ -41,15 +37,16 @@
        <br>
        <div id="controles2">
               Negrita&nbsp;
-              <input type="checkbox" id="negrita" />&nbsp;&nbsp;&nbsp;&nbsp;
+              <input type="checkbox" id="negrita" onchange="textoNegrita(this)" />&nbsp;&nbsp;&nbsp;&nbsp;
               Cursiva&nbsp;
-              <input type="checkbox" id="cursiva" />&nbsp;&nbsp;&nbsp;&nbsp;Subrayado&nbsp;
-              <input type="checkbox" id="subrayado" />
+              <input type="checkbox" id="cursiva"
+                     onchange="textoCursiva(this)" />&nbsp;&nbsp;&nbsp;&nbsp;Subrayado&nbsp;
+              <input type="checkbox" id="subrayado" onchange="textoSubrayado(this)" />
               &nbsp;&nbsp;&nbsp;&nbsp;Alineación&nbsp;
-              <input name="a" type="radio" value="left" />&nbsp;Izq&nbsp;
-              <input name="a" type="radio" value="right" />&nbsp;Der&nbsp;
-              <input name="a" type="radio" value="center" />&nbsp;Cen&nbsp;
-              <input name="a" type="radio" value="justify" />
+              <input name="a" type="radio" value="left" onchange="alineacion(this)" />&nbsp;Izq&nbsp;
+              <input name="a" type="radio" value="right" onchange="alineacion(this)" />&nbsp;Der&nbsp;
+              <input name="a" type="radio" value="center" onchange="alineacion(this)" />&nbsp;Cen&nbsp;
+              <input name="a" type="radio" value="justify" onchange="alineacion(this)" />
               &nbsp;Jus&nbsp;
        </div>
        <div id="texto">
@@ -68,5 +65,58 @@
        </div>
 
 </body>
+<script>
+       texto = document.getElementById("texto")
+
+
+       function cambiarColor(element) {
+              color = element.value
+              console.log(color)
+              texto.style.color = color
+       }
+       function cambiarTamaño(element) {
+              tamaño = element.value
+              console.log(tamaño)
+              texto.style.fontSize = tamaño + "px"
+       }
+       function cambiarFuente(element) {
+              fuente = element.value
+              console.log(fuente)
+              texto.style.fontFamily = fuente
+       }
+
+       function textoNegrita(element) {
+              console.log(element.checked)
+              if (element.checked) {
+                     texto.style.fontWeight = "bold"
+              } else {
+                     texto.style.fontWeight = ""
+              }
+       }
+
+       function textoCursiva(element) {
+              console.log(element.checked)
+              if (element.checked) {
+                     texto.style.fontStyle = 'italic';
+              } else {
+                     texto.style.fontStyle = '';
+              }
+       }
+
+       function textoSubrayado(element) {
+              console.log(element.checked)
+              if (element.checked) {
+                     texto.style.textDecoration = 'underline';
+              } else {
+                     texto.style.textDecoration = '';
+              }
+       }
+
+       function alineacion(element) { 
+              if (!element.checked) return
+              alinea = element.value
+              texto.style.textAlign = alinea
+       }
+</script>
 
 </html>

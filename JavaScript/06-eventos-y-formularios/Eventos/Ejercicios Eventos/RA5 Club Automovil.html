@@ -26,68 +26,8 @@
 		}
 		*/
 	</style>
-	<script>
+	<script src="scriptAutomovil.js">
 
-		function validar() {
-
-		}
-		function cambiarColor(e) {
-			color = e.style.backgroundColor;
-			console.log(color)
-			if (!color)
-				e.style.backgroundColor = 'beige'
-			else {
-				if (validado)
-					e.style.backgroundColor = '';
-			}
-		}
-		function validarNomApel(e) {
-			valor = e.value
-			regex = /[a-z]/g
-			if (!regex.test(valor))
-				return false
-			cambiarColor(e, true)
-			return true
-		}
-
-		function validarFecha(e) {
-			valor = e.value
-			fecha = new Date(valor)
-			hoy = new Date()
-			if (fecha < hoy) {
-				elemento.style.backgroundColor = "";
-				return false
-			}
-
-			cambiarColor(e, true)
-			return true
-		}
-
-		function calcularEdad(e) {
-
-		}
-
-		function validarCarnet(e) {
-			valor = e.value
-			regex = /[a-z]/g
-			if (!regex.test(valor))
-				return false
-			cambiarColor(e, true)
-			return true
-		}
-
-		function validarDNI(e) {
-			valor = e.value
-			regex = /[a-z]/g
-			if (!regex.test(valor))
-				return false
-			cambiarColor(e, true)
-			return true
-		}
-
-		function calcularRenovar(e) {
-
-		}
 	</script>
 </head>
 
@@ -104,7 +44,7 @@
 					onchange="validarNomApel(this)">
 				<br><br>Fecha Nacimiento
 				<input type="date" id=fecnac size=13 onfocus="cambiarColor(this)"
-					onchange="validarFecha(this)">&nbsp;&nbsp; Edad
+					onchange="if (validarFecha(this)) calcularEdad(this)">&nbsp;&nbsp; Edad
 				<input type="text" size=4 id="edad" readonly">
 			</fieldset>
 			<br>
@@ -113,13 +53,15 @@
 				Num Carnet <input type="text" id="carnet" size="15" onfocus="cambiarColor(this)"
 					onchange="validarCarnet(this)">
 				&nbsp;&nbsp;
-				Desde <input type="date" size=13 id="desde" onfocus="cambiarColor(this)" onchange="validarFecha(this)">
+				Desde <input type="date" size=13 id="desde" onfocus="cambiarColor(this)"
+					onchange="if (validarFecha(this)) calcularRenovar(this)">
 				&nbsp;&nbsp;
 				Renovar <input type="text" size=13 id="renovar" readonly>
 				<input type="button" value="CONTRATAR" onclick="validar()"> <br><br>
 		</div>
 	</form>
 	<br>
+	<div id="errores"></div>
 	<div id="todoOK"></div>
 </body>
 

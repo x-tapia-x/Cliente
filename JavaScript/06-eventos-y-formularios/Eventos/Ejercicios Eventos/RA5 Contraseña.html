@@ -36,7 +36,7 @@
 
 <body>
     <h2>Crear Contraseña</h2>
-    <input type="password" id="password" placeholder="Introduce tu contraseña">
+    <input type="password" id="password" placeholder="Introduce tu contraseña" onkeyup="validarContraseña(this)">
     <button id="button">Enviar</button>
     <p id="message">La contraseña debe tener al menos 8 caracteres, incluyendo dígitos, letras minúsculas, mayúsculas y
         caracteres especiales.</p>
@@ -49,7 +49,41 @@
     </div>
 
     <script>
-        
+        function validarContraseña(element) {
+            passw = element.value
+            // mensaje = document.getElementById("message").textContent
+            pMensaje = document.getElementById("message")
+            spanDigit = document.getElementById("digit");
+            spanLower = document.getElementById("lower");
+            spanUpper = document.getElementById("upper");
+            spanSpecial = document.getElementById("special");
+
+            errores = 0
+            errores += validar(/[!.\-¿?+¡()\\/]/, passw, spanSpecial)
+            errores += validar(/\d/,passw, spanDigit)
+            errores += validar(/[a-z]/, passw, spanLower)
+            errores += validar(/[A-Z]/, passw, spanUpper)
+
+            if(errores==0){
+                pMensaje.style.textContent = "Contraseña válida"
+            } 
+
+        }
+
+        function validar(rgex, passw, elemento) {
+            console.log("Regex: "+rgex)
+            console.log("Password: "+passw)
+            console.log("Elemento: "+elemento)
+            if (rgex.test(passw)) {
+                console.log("valido")
+                elemento.classList.remove('invalid')
+                elemento.classList.add('valid');
+                return 0
+            
+            elemento.classList.remove('valid');}
+            elemento.classList.add('invalid');
+            return 1
+        }
     </script>
 </body>
 

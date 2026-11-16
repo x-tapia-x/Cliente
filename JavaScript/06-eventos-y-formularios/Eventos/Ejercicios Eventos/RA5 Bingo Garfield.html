@@ -1,18 +1,44 @@
 <!DOCTYPE html>
 <html>
 
- <head>
+<head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <title>CONTROL FORMULARIOS</title>
         <link rel="stylesheet" href="main.css">
-   
+        <style>
+
+        </style>
+</head>
+
+<body>
+        <a href="https://www.yobingo.es/" onclick="return confirm('Se conciente')">Juguemos al Bingo</a>
+        <img src="garfield.jpg" width="300" height="300" onmouseenter="cambiarBN(this)"
+                onmouseleave="cambiarColor(this)">
+        <input type="button" value="PULSAME" onmouseover="cambiarNaranja(this)" onmouseleave="cambiarGris(this)"
+                onclick="desaparecer(this)">
+</body>
 <script>
+        function cambiarBN(element) {
+                element.src = "garfield2.jpg"
+        }
+
+        function cambiarColor(element) {
+                element.src = "garfield.jpg"
+        }
+
+        function cambiarGris(element) {
+                element.style.backgroundColor = "gray"
+        }
+
+        function cambiarNaranja(element) {
+                element.style.backgroundColor = "orange"
+        }
+
+        function desaparecer(element) {
+                element.style.display = "none"
+        }
 
 </script>
-</head>
-<body>
-<a href="https://www.yobingo.es/" onclick="return confirm('Se conciente')">Juguemos al Bingo</a>
-<img src="garfield.jpg" width="300" height="300"> <input type="button" value="PULSAME">
-</body>
+
 </html>
