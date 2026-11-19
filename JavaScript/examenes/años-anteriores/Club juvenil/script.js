@@ -81,13 +81,32 @@ function validarDatos() {
     errorValidacion(selSel, "Agrega alguna actividad, anda!");
     return;
   }
+
+  divInfo.innerHTML+=`TOTAL: ${precio}€<br>`
+  if (esDelCole) {
+    desc = precio / 2
+    precio -= desc
+    divInfo.innerHTML += `Por ser del cole: ${desc}€<br>`
+  }
+
+  if (chkFamNumerosa.checked) {
+    desc = 20
+    precio -= (precio * 20) / 100
+    divInfo.innerHTML += `Por ser Familia numerosa -${desc}%: ${precio}€<br>`
+  }
+
+  const boton1 = document.getElementById("b1")
+  const boton2 = document.getElementById("b2")
+  // 2. Deshabilitarlo
+  boton1.disabled = true;
+  boton2.disabled = true;
 }
 
 function añadirActividad() {
   textoSelect = selSel.options[selSel.selectedIndex].text;
   esta = divInfo.innerHTML.indexOf(textoSelect);
   if (esta >= 0) {
-    console.log("Esa actividad ya está seleccionada");
+    alert("Esa actividad ya está seleccionada")
     return;
   }
   precio += Number(selSel.value);
@@ -95,6 +114,19 @@ function añadirActividad() {
   divInfo.innerHTML += `${textoSelect}<br>`;
   actividades++;
 }
+
+
+function agrandar(elemento) {
+  elemento.style.backgroundColor = "green"
+  elemento.style.fontSize = "20px"
+}
+
+function anular(elemento) {
+  elemento.style.backgroundColor = "white"
+  elemento.style.fontSize = "14px"
+}
+
+
 
 /* ====== MIS FUNCIONES ====== */
 function esBlanco(valor) {

@@ -26,7 +26,7 @@
     <img src="SALESIANAS.jpg" width="30%" height="30%" />
     <h2>Formulario de inscripción para Actividades Extraescolares</h2>
 
-    Nombre y Apellidos <input type="text" id="nom" size="20" /> <br /><br />
+    Nombre y Apellidos <input type="text" id="nom" size="20" onmouseenter="agrandar(this)" onmouseleave="anular(this)"/> <br /><br />
 
     Edad al finalizar el año
     <input type="text" id="edad" size="10" /><br />
@@ -34,13 +34,13 @@
 
     DNI <input type="text" id="dni" size="12" /> DNI Tutor
     <input type="text" id="dniT" size="12" /> Teléfono
-    <input type="text" id="telefono" size="12" placeholder="999 99 99 99" />
+    <input type="text" id="telefono" size="12" placeholder="999 99 99 99" onmouseenter="agrandar(this)" onmouseleave="anular(this)"/>
     <br /><br />
     <div>
       <input type="checkbox" id="famNumerosa" /> Familia numerosa <br />
-      <input type="radio" name="delCole" value="false"/> NO Soy alumno del cole 
+      <input type="radio" name="delCole" value="false" /> NO Soy alumno del cole 
       <input type="radio" name="delCole" value="true"/> Soy alumno del cole con código 
-      <input type="text" id="cod" /> <br /><br />
+      <input type="text" id="cod"/> <br /><br />
       Seleccione una de las actividades:
       <select id="sel">
         <option value="20">Yoga 20€</option>
@@ -50,7 +50,7 @@
         <option value="10">Ajedrez 10€</option>
         <option value="25">Pintura 25€</option>
       </select>
-      <input type="button" id="b1" value="Añadir Actividad" onclick="añadirActividad()"/>
+      <input type="button" id="b1" value="Añadir Actividad" onclick="añadirActividad()" />
       <input
         type="button"
         id="b2"
