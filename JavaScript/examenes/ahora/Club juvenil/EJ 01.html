@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EXAMEN EJERCICIO 1 (RA3)</title>
+    <link rel="stylesheet" href="main.css" />
+  </head>
+
+  <body>
+    <label>Fecha Nacimiento :</label>
+    <input
+      type="text"
+      id="fnac"
+      size="10"
+      placeholder="aaaa-dd-mm"
+    /><br /><br />
+    <label>Edad al finalizar el año: </label>
+    <input type="text" id="edad" size="10" readonly /><br /><br />
+    <button onclick="calcular()">Calcular edad</button>
+
+    <script>
+      function calcular() {
+        txtFnac = document.getElementById("fnac");
+        txtEdad = document.getElementById("edad");
+        fechaNacimiento = txtFnac.value;
+        if (esBlanco(fechaNacimiento)) {
+          console.log("No hay fecha");
+          return;
+        }
+        fechaNacimiento = new Date(fechaNacimiento);
+        console.log(fechaNacimiento);
+
+        hoy = new Date();
+        añoActual = hoy.getFullYear();
+        ultimoDia = new Date(añoActual, 11, 31); // 31 de diciembre del año actual
+        console.log(ultimoDia);
+
+        edad = Math.floor(
+          (ultimoDia.getTime() - fechaNacimiento.getTime()) /
+            (365.25 * 24 * 60 * 60 * 1000),
+        );
+        console.log(edad);
+        txtEdad.value = edad + " años";
+      }
+
+      /* ====== MIS FUNCIONES ====== */
+      function esBlanco(valor) {
+        // Maneja null, undefined, cadenas vacías o compuestas solo por espacios
+        return (
+          valor === null || valor === undefined || String(valor).trim() === ""
+        );
+      }
+    </script>
+  </body>
+</html>
