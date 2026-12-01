@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendario - Diciembre 2026</title>
+    <!-- Tipografía redondeada y moderna -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #f3e7e9 50%, #e3eeff 100%);
+        --card-bg: rgba(255, 255, 255, 0.92);
+        --primary: #e06d53;          /* Terracota / Coral cálido */
+        --primary-soft: #fdece8;
+        --text-main: #2d3748;
+        --text-muted: #a0aec0;
+        --weekend-bg: #f8f6ff;       /* Lila muy suave para fines de semana */
+        --weekend-text: #7c5dfa;
+        --hover-bg: #fff5f2;
+        --border-color: #edf2f7;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Quicksand", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-gradient);
+        padding: 24px;
+        color: var(--text-main);
+      }
+
+      /* =========================================
+         CONTENEDOR PRINCIPAL DEL CALENDARIO
+         ========================================= */
+      .calendario-contenedor {
+        width: 100%;
+        max-width: 680px;
+        background: var(--card-bg);
+        backdrop-filter: blur(12px);
+        border-radius: 32px;
+        padding: 32px;
+        box-shadow:
+          0 20px 50px rgba(45, 55, 72, 0.08),
+          0 4px 12px rgba(224, 109, 83, 0.06);
+        border: 2px solid #ffffff;
+      }
+
+      /* =========================================
+         CABECERA (MES, AÑO Y BOTONES PARA TU JS)
+         ========================================= */
+      .calendario-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 28px;
+        padding-bottom: 18px;
+        border-bottom: 2px dashed var(--border-color);
+      }
+
+      .mes-titulo {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .mes-titulo h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--text-main);
+        letter-spacing: -0.5px;
+      }
+
+      .mes-titulo span {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--primary);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+      }
+
+      .controles-nav {
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn-nav {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        border: 2px solid var(--border-color);
+        background: #ffffff;
+        color: var(--text-main);
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .btn-nav:hover {
+        background: var(--primary-soft);
+        border-color: var(--primary);
+        color: var(--primary);
+        transform: translateY(-2px);
+      }
+
+      .btn-nav:active {
+        transform: translateY(0);
+      }
+
+      /* =========================================
+         TABLA DEL CALENDARIO
+         ========================================= */
+      .tabla-calendario {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 8px;
+        table-layout: fixed; /* Todas las columnas del mismo ancho */
+      }
+
+      /* Días de la semana (Lun - Dom) */
+      .tabla-calendario thead th {
+        padding: 10px 4px;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #718096;
+        text-align: center;
+      }
+
+      /* Cabecera especial para Sábado y Domingo */
+      .tabla-calendario thead th.col-finde {
+        color: var(--weekend-text);
+      }
+
+      /* Celdas de los días */
+      .tabla-calendario tbody td {
+        position: relative;
+        height: 68px;
+        text-align: center;
+        vertical-align: middle;
+        border-radius: 18px;
+        font-size: 17px;
+        font-weight: 700;
+        background-color: #ffffff;
+        border: 2px solid var(--border-color);
+        cursor: pointer;
+        transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+        user-select: none;
+      }
+
+      /* Efecto hover en días normales */
+      .tabla-calendario tbody td:hover {
+        background-color: var(--hover-bg);
+        border-color: #f6ad9c;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 14px rgba(224, 109, 83, 0.12);
+      }
+
+      /* =========================================
+         ESTADOS ESPECIALES (LISTOS PARA TU JS)
+         ========================================= */
+
+      /* 1. Fines de semana (Sábado y Domingo) */
+      .tabla-calendario tbody td.fin-de-semana {
+        background-color: var(--weekend-bg);
+        border-color: #ebe6ff;
+        color: var(--weekend-text);
+      }
+
+      .tabla-calendario tbody td.fin-de-semana:hover {
+        background-color: #efeaff;
+        border-color: #c4b5fd;
+        box-shadow: 0 6px 14px rgba(124, 93, 250, 0.12);
+      }
+
+      /* 2. Días del mes anterior o siguiente */
+      .tabla-calendario tbody td.otro-mes {
+        background-color: transparent;
+        border-color: transparent;
+        color: var(--text-muted);
+        font-weight: 500;
+        opacity: 0.55;
+      }
+
+      .tabla-calendario tbody td.otro-mes:hover {
+        background-color: #f7fafc;
+        border-color: var(--border-color);
+        opacity: 0.85;
+      }
+
+      /* 3. EL DÍA DE HOY (Martes 1 de Diciembre 2026) */
+      .tabla-calendario tbody td.hoy {
+        background: linear-gradient(135deg, #e06d53 0%, #f28c74 100%) !important;
+        border-color: #c8553b !important;
+        color: #ffffff !important;
+        box-shadow: 0 8px 20px rgba(224, 109, 83, 0.35);
+        transform: scale(1.04);
+      }
+
+      /* Etiqueta pequeñita "HOY" debajo del número */
+      .tabla-calendario tbody td.hoy::after {
+        content: "HOY";
+        display: block;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-top: 2px;
+        opacity: 0.9;
+      }
+
+      /* 4. Día seleccionado al hacer clic (para cuando hagas tu JS) */
+      .tabla-calendario tbody td.seleccionado {
+        border: 3px solid var(--text-main) !important;
+        background-color: #edf2f7;
+      }
+
+      /* 5. Indicador de evento/nota (opcional para tu JS) */
+      .tabla-calendario tbody td.con-evento::before {
+        content: "";
+        position: absolute;
+        bottom: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: var(--primary);
+      }
+
+      .tabla-calendario tbody td.hoy.con-evento::before {
+        background-color: #ffffff;
+      }
+
+      /* =========================================
+         LEYENDA INFERIOR
+         ========================================= */
+      .calendario-footer {
+        margin-top: 22px;
+        padding-top: 16px;
+        border-top: 2px dashed var(--border-color);
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        font-weight: 600;
+        color: #718096;
+      }
+
+      .leyenda-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .punto-leyenda {
+        width: 12px;
+        height: 12px;
+        border-radius: 4px;
+      }
+
+      .punto-hoy {
+        background: var(--primary);
+      }
+      .punto-finde {
+        background: var(--weekend-bg);
+        border: 1.5px solid var(--weekend-text);
+      }
+      .punto-evento {
+        border-radius: 50%;
+        background: var(--primary);
+      }
+
+      /* Adaptación a móviles */
+      @media (max-width: 520px) {
+        .calendario-contenedor {
+          padding: 18px;
+          border-radius: 24px;
+        }
+        .tabla-calendario {
+          border-spacing: 4px;
+        }
+        .tabla-calendario tbody td {
+          height: 52px;
+          font-size: 15px;
+          border-radius: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body onload="cargarCalendario()">
+    <main class="calendario-contenedor">
+      <!-- Cabecera -->
+      <header class="calendario-header">
+        <div class="mes-titulo">
+          <span id="anio-actual">2026 ✨</span>
+          <h1 id="mes-actual">Diciembre</h1>
+        </div>
+        <div class="controles-nav">
+          <button type="button" class="btn-nav" id="btn-anterior" title="Mes anterior">
+            &#8249;
+          </button>
+          <button type="button" class="btn-nav" id="btn-siguiente" title="Mes siguiente">
+            &#8250;
+          </button>
+        </div>
+      </header>
+
+      <!-- Tabla del calendario (Diciembre 2026) -->
+      <table class="tabla-calendario" id="tabla-calendario">
+        <thead>
+          <tr>
+            <th>Lun</th>
+            <th>Mar</th>
+            <th>Mié</th>
+            <th>Jue</th>
+            <th>Vie</th>
+            <th class="col-finde">Sáb</th>
+            <th class="col-finde">Dom</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-calendario">
+          <!-- Semana 1 -->
+          <tr>
+            <td class="otro-mes" data-fecha="2026-11-30">30</td>
+            <td class="hoy" data-fecha="2026-12-01">1</td>
+            <td data-fecha="2026-12-02">2</td>
+            <td data-fecha="2026-12-03">3</td>
+            <td data-fecha="2026-12-04">4</td>
+            <td class="fin-de-semana" data-fecha="2026-12-05">5</td>
+            <td class="fin-de-semana" data-fecha="2026-12-06">6</td>
+          </tr>
+          <!-- Semana 2 -->
+          <tr>
+            <td data-fecha="2026-12-07">7</td>
+            <td class="con-evento" data-fecha="2026-12-08">8</td>
+            <td data-fecha="2026-12-09">9</td>
+            <td data-fecha="2026-12-10">10</td>
+            <td data-fecha="2026-12-11">11</td>
+            <td class="fin-de-semana" data-fecha="2026-12-12">12</td>
+            <td class="fin-de-semana" data-fecha="2026-12-13">13</td>
+          </tr>
+          <!-- Semana 3 -->
+          <tr>
+            <td data-fecha="2026-12-14">14</td>
+            <td data-fecha="2026-12-15">15</td>
+            <td data-fecha="2026-12-16">16</td>
+            <td data-fecha="2026-12-17">17</td>
+            <td data-fecha="2026-12-18">18</td>
+            <td class="fin-de-semana" data-fecha="2026-12-19">19</td>
+            <td class="fin-de-semana" data-fecha="2026-12-20">20</td>
+          </tr>
+          <!-- Semana 4 -->
+          <tr>
+            <td data-fecha="2026-12-21">21</td>
+            <td data-fecha="2026-12-22">22</td>
+            <td data-fecha="2026-12-23">23</td>
+            <td class="con-evento" data-fecha="2026-12-24">24</td>
+            <td class="con-evento" data-fecha="2026-12-25">25</td>
+            <td class="fin-de-semana" data-fecha="2026-12-26">26</td>
+            <td class="fin-de-semana" data-fecha="2026-12-27">27</td>
+          </tr>
+          <!-- Semana 5 -->
+          <tr>
+            <td data-fecha="2026-12-28">28</td>
+            <td data-fecha="2026-12-29">29</td>
+            <td data-fecha="2026-12-30">30</td>
+            <td class="con-evento" data-fecha="2026-12-31">31</td>
+            <td class="otro-mes" data-fecha="2027-01-01">1</td>
+            <td class="otro-mes fin-de-semana" data-fecha="2027-01-02">2</td>
+            <td class="otro-mes fin-de-semana" data-fecha="2027-01-03">3</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Leyenda inferior -->
+      <footer class="calendario-footer">
+        <div class="leyenda-item">
+          <span class="punto-leyenda punto-hoy"></span> Hoy
+        </div>
+        <div class="leyenda-item">
+          <span class="punto-leyenda punto-finde"></span> Fin de semana
+        </div>
+        <div class="leyenda-item">
+          <span class="punto-leyenda punto-evento"></span> Día señalado
+        </div>
+      </footer>
+    </main>
+  </body>
+  <script src="calendario.js"></script>
+</html>
