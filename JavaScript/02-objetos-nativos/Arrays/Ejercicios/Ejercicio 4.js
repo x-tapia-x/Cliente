@@ -25,8 +25,9 @@ function buscar(num) {
     tabla[posF][posC] = -1;
     tablaMostrar[posF][posC] = num;
     mostrarTabla(tablaMostrar);
+    descubiertos++
     // se recomienda llevar un contador o verificar si la tabla tiene todos -1?
-    if (descubiertos == numFilas * numColumnas) {
+    if (descubiertos == (numFilas * numColumnas)) {
       div2.innerHTML = `Has ganado!`;
     }
   } else {

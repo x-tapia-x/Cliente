@@ -1,7 +1,12 @@
 numFilas = 3;
 numColumnas = 3;
 function generarTabla() {
+  numFilas = document.getElementById("tamano").value;
+  numColumnas = document.getElementById("tamano").value;
+  console.log("Num Filas: " + numFilas);
+  console.log("Num Columnas: " + numColumnas);
   tabla = crearTabla(numFilas, numColumnas, 0);
+  console.log(tabla);
   agregados = [];
   for (f = 0; f < tabla.length; f++)
     for (c = 0; c < tabla[f].length; c++) {
@@ -39,6 +44,7 @@ function crearTabla(filas, cols, valor = "") {
   let nuevaTabla = new Array(filas);
   for (let f = 0; f < filas; f++) {
     nuevaTabla[f] = new Array(cols).fill(valor);
+    console.log(nuevaTabla)
   }
   return nuevaTabla;
 }
