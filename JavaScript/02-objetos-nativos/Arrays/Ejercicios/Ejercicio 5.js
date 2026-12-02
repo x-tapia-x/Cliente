@@ -42,7 +42,7 @@ function mostrarTabla(tabla) {
 
 hecho = false
 function celdaPulsada(elemento) {
-  if(hecho) return
+  if (hecho) return
   const pulsado = elemento.textContent.trim();
   console.log("Valor:", pulsado);
 
@@ -57,7 +57,7 @@ function celdaPulsada(elemento) {
     if (arrayOrdenado.length === 0) {
       hecho = true
       alert("¡Felicidades, has ganado!")
-      alert("Errores: "+errores)
+      alert("Errores: " + errores)
     }
   } else {
     elemento.classList.add("incorrecto");
