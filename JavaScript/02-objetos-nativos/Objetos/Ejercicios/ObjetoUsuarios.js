@@ -47,7 +47,7 @@ function crearUsuario() {
         return
     }
     if (esBlanco(password)) {
-        alert("Introduce un usuario")
+        alert("Introduce una contraseña")
         return
     }
     u = new Usuario(usuario, password)
@@ -82,7 +82,7 @@ function intentarConectar() {
         return
     }
     if (esBlanco(password)) {
-        alert("Introduce un usuario")
+        alert("Introduce una contraseña")
         return
     }
 
@@ -108,7 +108,7 @@ function intentarDesconectar() {
         return
     }
     if (esBlanco(password)) {
-        alert("Introduce un usuario")
+        alert("Introduce una contraseña")
         return
     }
     pos = buscarUsuario(usuario)

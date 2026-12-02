@@ -3,26 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IAM // Control de Acceso</title>
+    <title>IAM Console // Gestión de Identidades</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg-canvas: #09090b;
-        --bg-panel: #111114;
-        --bg-elevated: #18181c;
-        --border-subtle: #27272a;
-        --border-focus: #a3e635;
-        --accent-lime: #a3e635;       /* Lima eléctrico */
-        --accent-lime-dim: rgba(163, 230, 53, 0.12);
-        --accent-coral: #fb7185;      /* Coral neón para bajas */
-        --accent-coral-dim: rgba(251, 113, 133, 0.12);
-        --accent-cyan: #38bdf8;       /* Cian para info/sesión */
-        --text-primary: #fafafa;
-        --text-secondary: #a1a1aa;
-        --text-muted: #52525b;
+        --bg-app: #09090b;
+        --bg-surface: #111113;
+        --bg-surface-2: #18181b;
+        --bg-input: #0c0c0e;
+        --border: #27272a;
+        --border-hover: #3f3f46;
+
+        --emerald: #10b981;
+        --emerald-bg: rgba(16, 185, 129, 0.1);
+        --emerald-border: rgba(16, 185, 129, 0.3);
+
+        --sky: #38bdf8;
+        --sky-bg: rgba(56, 189, 248, 0.1);
+        --sky-border: rgba(56, 189, 248, 0.3);
+
+        --rose: #f43f5e;
+        --rose-bg: rgba(244, 63, 94, 0.08);
+        --rose-border: rgba(244, 63, 94, 0.3);
+
+        --text-main: #f4f4f5;
+        --text-muted: #a1a1aa;
+        --text-dim: #71717a;
       }
 
       * {
@@ -31,123 +40,475 @@
         padding: 0;
       }
 
+      /* =========================================
+         KEYFRAMES Y ANIMACIONES
+         ========================================= */
+      @keyframes panel-reveal {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes row-in {
+        from {
+          opacity: 0;
+          transform: translateX(-6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes pulse-ring {
+        0% {
+          transform: scale(0.95);
+          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+        }
+        70% {
+          transform: scale(1);
+          box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+        }
+        100% {
+          transform: scale(0.95);
+          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+        }
+      }
+
+      @keyframes cursor-blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+
       body {
-        background-color: var(--bg-canvas);
-        color: var(--text-primary);
-        font-family: "Space Grotesk", sans-serif;
+        background-color: var(--bg-app);
+        color: var(--text-main);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
         min-height: 100vh;
-        padding: 28px 20px;
-        /* Patrón de puntos sutil estilo consola técnica */
-        background-image: radial-gradient(#27272a 1px, transparent 1px);
-        background-size: 24px 24px;
+        display: flex;
+        flex-direction: column;
+        -webkit-font-smoothing: antialiased;
+        position: relative;
+        overflow-x: hidden;
+        /* Rejilla técnica ultra sutil */
+        background-image: 
+          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(16, 185, 129, 0.12), transparent),
+          linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        background-size: 100% 100%, 40px 40px, 40px 40px;
       }
 
       .mono {
         font-family: "JetBrains Mono", monospace;
-      }
-
-      .workspace {
-        max-width: 1180px;
-        margin: 0 auto;
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
+        font-variant-numeric: tabular-nums;
       }
 
       /* =========================================
-         TOPBAR MINIMALISTA TIPO TERMINAL
+         BARRA SUPERIOR DE NAVEGACIÓN (GLASSMORPHISM)
          ========================================= */
-      .topbar {
+      .navbar {
+        height: 60px;
+        background: rgba(17, 17, 19, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 0 28px;
         display: flex;
+        align-items: center;
         justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 16px;
-        background: var(--bg-panel);
-        border: 1px solid var(--border-subtle);
-        border-radius: 14px;
-        padding: 16px 24px;
+        position: sticky;
+        top: 0;
+        z-index: 20;
       }
 
-      .brand {
+      .nav-left {
         display: flex;
         align-items: center;
-        gap: 14px;
+        gap: 12px;
       }
 
-      .brand-mark {
-        width: 38px;
-        height: 38px;
-        border-radius: 10px;
-        background: var(--accent-lime);
-        color: #09090b;
+      .logo-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: #042f2e;
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 700;
+        font-size: 13px;
         display: grid;
         place-items: center;
+        box-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
+        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .navbar:hover .logo-badge {
+        transform: rotate(-4deg) scale(1.06);
+      }
+
+      .breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+      }
+
+      .breadcrumb-org {
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      .breadcrumb-sep {
+        color: var(--text-dim);
+      }
+
+      .breadcrumb-page {
+        color: var(--text-main);
+        font-weight: 600;
+      }
+
+      .env-pill {
         font-family: "JetBrains Mono", monospace;
-        font-weight: 700;
-        font-size: 16px;
-        letter-spacing: -1px;
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--bg-surface-2);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        margin-left: 6px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
       }
 
-      .brand-info h1 {
-        font-size: 18px;
-        font-weight: 700;
-        letter-spacing: -0.02em;
+      .env-pill::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--emerald);
       }
 
-      .brand-info span {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 12px;
-        color: var(--text-secondary);
-      }
-
-      /* Pastilla de sesión activa */
+      /* Indicador de sesión activa en la esquina superior derecha */
       .estado-sesion {
         display: flex;
         align-items: center;
-        gap: 10px;
-        background: var(--bg-elevated);
-        border: 1px solid var(--border-subtle);
-        padding: 8px 14px;
+        gap: 9px;
+        background: var(--bg-input);
+        border: 1px solid var(--border);
+        padding: 6px 14px;
         border-radius: 999px;
         font-family: "JetBrains Mono", monospace;
         font-size: 12px;
-        color: var(--text-secondary);
+        color: var(--text-muted);
+        transition: border-color 0.25s ease, color 0.25s ease;
       }
 
       .punto-estado {
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background-color: var(--text-muted);
+        background-color: var(--text-dim);
         transition: all 0.25s ease;
       }
 
       .punto-estado.conectado {
-        background-color: var(--accent-lime);
-        box-shadow: 0 0 12px var(--accent-lime);
+        background-color: var(--emerald);
+        animation: pulse-ring 2s infinite;
       }
 
       /* =========================================
-         BANNER DE CONSOLA / FEEDBACK (PARA TU JS)
+         LAYOUT PRINCIPAL: SIDEBAR + DATA VIEW
          ========================================= */
+      .shell {
+        max-width: 1440px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 24px 28px;
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        gap: 24px;
+        align-items: start;
+        flex: 1;
+      }
+
+      @media (max-width: 1040px) {
+        .shell {
+          grid-template-columns: 1fr;
+          padding: 18px;
+        }
+      }
+
+      /* Columna izquierda: Controles operativos */
+      .sidebar-ops {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .op-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+        position: relative;
+        transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        animation: panel-reveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      }
+
+      /* Entrada escalonada de cada tarjeta */
+      .op-card:nth-child(1) { animation-delay: 0.04s; }
+      .op-card:nth-child(2) { animation-delay: 0.10s; }
+      .op-card:nth-child(3) { animation-delay: 0.16s; }
+
+      .op-card:hover {
+        border-color: var(--border-hover);
+      }
+
+      /* Iluminación contextual inteligente cuando el usuario escribe en cada tarjeta */
+      .op-card:first-child:focus-within {
+        border-color: var(--emerald-border);
+        box-shadow: 0 8px 30px -12px rgba(16, 185, 129, 0.22);
+      }
+
+      .op-card.op-sesion:focus-within {
+        border-color: var(--sky-border);
+        box-shadow: 0 8px 30px -12px rgba(56, 189, 248, 0.22);
+      }
+
+      .op-card.danger-zone {
+        border-color: rgba(244, 63, 94, 0.22);
+        background: linear-gradient(180deg, var(--bg-surface) 0%, rgba(244, 63, 94, 0.03) 100%);
+      }
+
+      .op-card.danger-zone:focus-within {
+        border-color: var(--rose-border);
+        box-shadow: 0 8px 30px -12px rgba(244, 63, 94, 0.25);
+      }
+
+      .op-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 4px;
+      }
+
+      .op-header h2 {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-main);
+      }
+
+      .op-code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--text-dim);
+        background: var(--bg-surface-2);
+        padding: 2px 6px;
+        border-radius: 5px;
+        border: 1px solid var(--border);
+      }
+
+      .op-desc {
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+        line-height: 1.45;
+      }
+
+      /* Formularios compactos y precisos */
+      .field {
+        margin-bottom: 12px;
+      }
+
+      .field-top {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+      }
+
+      .field label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-muted);
+        transition: color 0.15s ease;
+      }
+
+      .field:focus-within label {
+        color: var(--text-main);
+      }
+
+      .field-hint {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--text-dim);
+      }
+
+      .field input {
+        width: 100%;
+        height: 38px;
+        padding: 0 12px;
+        background: var(--bg-input);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text-main);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      }
+
+      .field input::placeholder {
+        color: #52525b;
+      }
+
+      .field input:focus {
+        background: #101014;
+        border-color: var(--emerald);
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+      }
+
+      .op-sesion .field input:focus {
+        border-color: var(--sky);
+        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+      }
+
+      .danger-zone .field input:focus {
+        border-color: var(--rose);
+        box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.14);
+      }
+
+      /* Botones con destello sutil al hover */
+      .btn {
+        width: 100%;
+        height: 38px;
+        border-radius: 8px;
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid transparent;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.18s ease;
+        margin-top: 4px;
+      }
+
+      .btn::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+        transition: left 0.45s ease;
+      }
+
+      .btn:hover::after {
+        left: 140%;
+      }
+
+      .btn:active {
+        transform: scale(0.985) translateY(1px);
+      }
+
+      .btn-alta {
+        background: var(--emerald);
+        color: #042f2e;
+        box-shadow: 0 2px 10px rgba(16, 185, 129, 0.2);
+      }
+      .btn-alta:hover {
+        background: #34d399;
+        box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+      }
+
+      .btn-group-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 4px;
+      }
+
+      .btn-conectar {
+        background: var(--sky);
+        color: #082f49;
+        box-shadow: 0 2px 10px rgba(56, 189, 248, 0.2);
+      }
+      .btn-conectar:hover {
+        background: #7dd3fc;
+        box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
+      }
+
+      .btn-desconectar {
+        background: var(--bg-surface-2);
+        color: var(--text-main);
+        border-color: var(--border);
+      }
+      .btn-desconectar:hover {
+        background: #27272a;
+        border-color: var(--border-hover);
+      }
+
+      .btn-baja {
+        background: var(--rose-bg);
+        color: var(--rose);
+        border-color: var(--rose-border);
+      }
+      .btn-baja:hover {
+        background: var(--rose);
+        color: #ffffff;
+        box-shadow: 0 4px 16px rgba(244, 63, 94, 0.35);
+      }
+
+      /* =========================================
+         COLUMNA DERECHA: CONSOLA + TABLA DE DATOS
+         ========================================= */
+      .main-content {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        min-width: 0;
+        animation: panel-reveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.12s backwards;
+      }
+
+      /* Banner de estado / log del sistema con cursor de terminal */
       .alerta {
         display: flex;
         align-items: center;
-        gap: 12px;
-        padding: 12px 18px;
-        border-radius: 12px;
-        background: var(--bg-panel);
-        border: 1px solid var(--border-subtle);
+        gap: 10px;
+        padding: 11px 16px;
+        border-radius: 10px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
         font-family: "JetBrains Mono", monospace;
-        font-size: 13px;
-        transition: all 0.2s ease;
+        font-size: 12.5px;
+        transition: all 0.25s ease;
       }
 
       .alerta::before {
-        content: "SYS //";
+        content: "LOG";
+        font-size: 10px;
         font-weight: 700;
-        opacity: 0.6;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .alerta::after {
+        content: "_";
+        font-weight: 700;
+        animation: cursor-blink 1.1s infinite;
+        margin-left: -4px;
       }
 
       .alerta.oculto {
@@ -155,264 +516,85 @@
       }
 
       .alerta.exito {
-        border-color: rgba(163, 230, 53, 0.4);
-        background: var(--accent-lime-dim);
-        color: var(--accent-lime);
+        border-color: var(--emerald-border);
+        background: var(--emerald-bg);
+        color: #6ee7b7;
       }
 
       .alerta.error {
-        border-color: rgba(251, 113, 133, 0.4);
-        background: var(--accent-coral-dim);
-        color: var(--accent-coral);
+        border-color: var(--rose-border);
+        background: var(--rose-bg);
+        color: #fda4af;
       }
 
       .alerta.info {
-        border-color: rgba(56, 189, 248, 0.35);
-        background: rgba(56, 189, 248, 0.08);
-        color: var(--accent-cyan);
+        border-color: var(--sky-border);
+        background: var(--sky-bg);
+        color: #7dd3fc;
       }
 
-      /* =========================================
-         BENTO GRID ASIMÉTRICO
-         ========================================= */
-      .bento-grid {
-        display: grid;
-        grid-template-columns: 1.15fr 0.85fr 1.15fr;
-        gap: 20px;
-      }
-
-      @media (max-width: 980px) {
-        .bento-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .panel {
-        background: var(--bg-panel);
-        border: 1px solid var(--border-subtle);
-        border-radius: 16px;
-        padding: 24px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        position: relative;
+      /* Tarjeta principal del directorio */
+      .directory-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
         overflow: hidden;
-        transition: border-color 0.2s ease;
+        box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.6);
       }
 
-      .panel:hover {
-        border-color: #3f3f46;
-      }
-
-      /* Línea superior sutil de acento por módulo */
-      .panel-alta { border-top: 2px solid var(--accent-lime); }
-      .panel-baja { border-top: 2px solid var(--accent-coral); }
-      .panel-sesion { border-top: 2px solid var(--accent-cyan); }
-
-      .panel-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        margin-bottom: 20px;
-      }
-
-      .panel-head h2 {
-        font-size: 18px;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-      }
-
-      .panel-head p {
-        font-size: 13px;
-        color: var(--text-secondary);
-        margin-top: 4px;
-        line-height: 1.4;
-      }
-
-      .cmd-tag {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        padding: 3px 8px;
-        border-radius: 6px;
-        background: var(--bg-elevated);
-        border: 1px solid var(--border-subtle);
-        color: var(--text-secondary);
-      }
-
-      /* =========================================
-         INPUTS ESTILO TÉCNICO
-         ========================================= */
-      .campo {
-        margin-bottom: 16px;
-      }
-
-      .campo-label-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 6px;
-      }
-
-      .campo label {
-        font-size: 12px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--text-secondary);
-      }
-
-      .requisito-tag {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        color: var(--text-muted);
-      }
-
-      .campo input {
-        width: 100%;
-        padding: 11px 14px;
-        background: var(--bg-canvas);
-        border: 1px solid var(--border-subtle);
-        border-radius: 10px;
-        color: var(--text-primary);
-        font-family: "JetBrains Mono", monospace;
-        font-size: 13px;
-        outline: none;
-        transition: all 0.18s ease;
-      }
-
-      .campo input::placeholder {
-        color: var(--text-muted);
-      }
-
-      .campo input:focus {
-        border-color: var(--accent-lime);
-        box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.12);
-      }
-
-      .panel-baja .campo input:focus {
-        border-color: var(--accent-coral);
-        box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.12);
-      }
-
-      .panel-sesion .campo input:focus {
-        border-color: var(--accent-cyan);
-        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
-      }
-
-      /* =========================================
-         BOTONES CON MICROINTERACCIONES PRECISAS
-         ========================================= */
-      .btn {
-        width: 100%;
-        padding: 11px 16px;
-        border-radius: 10px;
-        font-family: "Space Grotesk", sans-serif;
-        font-size: 14px;
-        font-weight: 700;
-        cursor: pointer;
-        border: 1px solid transparent;
-        transition: all 0.15s ease;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-      }
-
-      .btn:active {
-        transform: scale(0.985);
-      }
-
-      .btn-alta {
-        background: var(--accent-lime);
-        color: #09090b;
-      }
-      .btn-alta:hover {
-        background: #bef264;
-      }
-
-      .btn-baja {
-        background: var(--accent-coral-dim);
-        color: var(--accent-coral);
-        border-color: rgba(251, 113, 133, 0.35);
-      }
-      .btn-baja:hover {
-        background: var(--accent-coral);
-        color: #09090b;
-      }
-
-      .acciones-sesion {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        margin-top: 6px;
-      }
-
-      .btn-conectar {
-        background: var(--accent-cyan);
-        color: #09090b;
-      }
-      .btn-conectar:hover {
-        background: #7dd3fc;
-      }
-
-      .btn-desconectar {
-        background: var(--bg-elevated);
-        color: var(--text-primary);
-        border-color: var(--border-subtle);
-      }
-      .btn-desconectar:hover {
-        border-color: var(--text-secondary);
-        background: #27272a;
-      }
-
-      /* =========================================
-         DIRECTORIO / TABLA DE USUARIOS (OPCIÓN 5)
-         ========================================= */
-      .panel-directorio {
-        background: var(--bg-panel);
-        border: 1px solid var(--border-subtle);
-        border-radius: 16px;
-        padding: 24px;
-      }
-
-      .directorio-top {
+      .directory-toolbar {
+        padding: 18px 22px;
+        border-bottom: 1px solid var(--border);
         display: flex;
         justify-content: space-between;
         align-items: center;
         flex-wrap: wrap;
         gap: 12px;
-        margin-bottom: 18px;
       }
 
-      .directorio-titulo {
+      .directory-title-group h2 {
+        font-size: 16px;
+        font-weight: 600;
         display: flex;
         align-items: center;
         gap: 10px;
       }
 
-      .directorio-titulo h2 {
-        font-size: 18px;
-        font-weight: 700;
+      .directory-title-group p {
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin-top: 2px;
       }
 
-      .btn-listar {
+      .btn-sync {
         width: auto;
-        padding: 8px 14px;
-        font-size: 13px;
-        background: var(--bg-elevated);
-        color: var(--text-primary);
-        border: 1px solid var(--border-subtle);
+        height: 34px;
+        padding: 0 14px;
+        margin-top: 0;
+        background: var(--bg-surface-2);
+        color: var(--text-main);
+        border: 1px solid var(--border);
+        font-size: 12.5px;
       }
 
-      .btn-listar:hover {
-        border-color: var(--accent-lime);
-        color: var(--accent-lime);
+      .btn-sync .sync-icon {
+        display: inline-block;
+        transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
 
-      .tabla-scroll {
+      .btn-sync:hover {
+        border-color: var(--emerald);
+        color: var(--emerald);
+      }
+
+      .btn-sync:hover .sync-icon {
+        transform: rotate(180deg);
+      }
+
+      /* Tabla estilo aplicación empresarial */
+      .table-container {
         overflow-x: auto;
-        border: 1px solid var(--border-subtle);
-        border-radius: 12px;
+        min-height: 340px;
       }
 
       table {
@@ -422,257 +604,283 @@
       }
 
       thead th {
-        background: var(--bg-elevated);
-        padding: 12px 16px;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        font-weight: 700;
+        background: var(--bg-surface-2);
+        padding: 11px 20px;
+        font-size: 11.5px;
+        font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--text-secondary);
-        border-bottom: 1px solid var(--border-subtle);
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+      }
+
+      thead th:nth-child(4),
+      thead th:nth-child(5),
+      tbody td:nth-child(4),
+      tbody td:nth-child(5) {
+        text-align: right;
+      }
+
+      tbody tr {
+        transition: background-color 0.15s ease;
+        animation: row-in 0.28s ease-out backwards;
       }
 
       tbody td {
-        padding: 13px 16px;
-        font-size: 14px;
-        border-bottom: 1px solid var(--border-subtle);
+        padding: 14px 20px;
+        font-size: 13.5px;
+        border-bottom: 1px solid var(--border);
+        color: var(--text-main);
+        white-space: nowrap;
+      }
+
+      tbody tr:hover {
+        background-color: rgba(255, 255, 255, 0.03);
       }
 
       tbody tr:last-child td {
         border-bottom: none;
       }
 
-      tbody tr:hover {
-        background: rgba(255, 255, 255, 0.02);
+      tbody:empty::after {
+        content: "No hay registros cargados en memoria. Crea una cuenta o pulsa «Sincronizar tabla».";
+        display: block;
+        padding: 64px 20px;
+        text-align: center;
+        color: var(--text-dim);
+        font-size: 13px;
       }
 
-      .user-handle {
-        font-family: "JetBrains Mono", monospace;
-        font-weight: 700;
-        color: var(--text-primary);
-      }
-
-      .pass-mask {
-        font-family: "JetBrains Mono", monospace;
-        color: var(--text-muted);
-        letter-spacing: 2px;
-      }
-
+      /* Badges de estado con pulso vivo para online */
       .badge-estado {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        padding: 4px 10px;
-        border-radius: 6px;
+        gap: 7px;
+        padding: 3px 10px;
+        border-radius: 999px;
         font-family: "JetBrains Mono", monospace;
         font-size: 11px;
-        font-weight: 700;
+        font-weight: 600;
       }
 
       .badge-online {
-        background: var(--accent-lime-dim);
-        color: var(--accent-lime);
-        border: 1px solid rgba(163, 230, 53, 0.3);
+        background: var(--emerald-bg);
+        color: #34d399;
+        border: 1px solid var(--emerald-border);
+      }
+
+      .badge-online::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #10b981;
+        animation: pulse-ring 2s infinite;
       }
 
       .badge-offline {
-        background: var(--bg-elevated);
-        color: var(--text-muted);
-        border: 1px solid var(--border-subtle);
+        background: var(--bg-surface-2);
+        color: var(--text-dim);
+        border: 1px solid var(--border);
+      }
+
+      .badge-offline::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--text-dim);
       }
     </style>
   </head>
   <body>
-    <div class="workspace">
-      <!-- Barra superior -->
-      <header class="topbar">
-        <div class="brand">
-          <div class="brand-mark">ID_</div>
-          <div class="brand-info">
-            <h1>Registro & Control de Sesiones</h1>
-            <span>v2.6 // Módulo de Autenticación Local</span>
-          </div>
+    <!-- Topbar tipo consola real -->
+    <header class="navbar">
+      <div class="nav-left">
+        <div class="logo-badge">ID</div>
+        <div class="breadcrumb">
+          <span class="breadcrumb-org">CoreAuth</span>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-page">Directorio de Usuarios</span>
+          <span class="env-pill">local-mem</span>
         </div>
-
-        <div class="estado-sesion" id="indicador-sesion">
-          <span class="punto-estado" id="punto-sesion"></span>
-          <span id="texto-sesion">SESIÓN: NINGUNA</span>
-        </div>
-      </header>
-
-      <!-- Consola de salida para mensajes de validación (JS) -->
-      <div id="caja-mensaje" class="alerta info">
-        <span id="texto-mensaje">Esperando operación...</span>
       </div>
 
-      <!-- Bento Grid con las operaciones -->
-      <main class="bento-grid">
+      <div class="estado-sesion" id="indicador-sesion">
+        <span class="punto-estado" id="punto-sesion"></span>
+        <span id="texto-sesion">SESIÓN: NINGUNA</span>
+      </div>
+    </header>
+
+    <!-- Espacio de trabajo dividido: Controles a la izquierda, Tabla a la derecha -->
+    <div class="shell">
+      <!-- PANEL IZQUIERDO: ACCIONES -->
+      <aside class="sidebar-ops">
         <!-- 1. ALTA DE USUARIO -->
-        <section class="panel panel-alta">
-          <div>
-            <div class="panel-head">
-              <div>
-                <h2>Nuevo Usuario</h2>
-                <p>Comprueba unicidad y valida longitud mínima.</p>
+        <section class="op-card">
+          <div class="op-header">
+            <h2>Crear cuenta</h2>
+            <span class="op-code">01 · POST</span>
+          </div>
+          <p class="op-desc">Registra un identificador único con clave de al menos 6 caracteres.</p>
+
+          <form id="form-alta">
+            <div class="field">
+              <div class="field-top">
+                <label for="alta-usuario">Usuario</label>
+                <span class="field-hint">único</span>
               </div>
-              <span class="cmd-tag">01 / ALTA</span>
+              <input
+                type="text"
+                id="alta-usuario"
+                name="alta-usuario"
+                placeholder="ej. gtapia"
+                autocomplete="off"
+                required
+              />
             </div>
 
-            <form id="form-alta">
-              <div class="campo">
-                <div class="campo-label-row">
-                  <label for="alta-usuario">Identificador</label>
-                  <span class="requisito-tag">único</span>
-                </div>
-                <input
-                  type="text"
-                  id="alta-usuario"
-                  name="alta-usuario"
-                  placeholder="ej. elena.v"
-                  autocomplete="off"
-                  required
-                />
+            <div class="field">
+              <div class="field-top">
+                <label for="alta-password">Contraseña</label>
+                <span class="field-hint">mín. 6</span>
               </div>
+              <input
+                type="password"
+                id="alta-password"
+                name="alta-password"
+                minlength="6"
+                placeholder="••••••"
+                required
+              />
+            </div>
 
-              <div class="campo">
-                <div class="campo-label-row">
-                  <label for="alta-password">Clave de acceso</label>
-                  <span class="requisito-tag">min. 6 chars</span>
-                </div>
-                <input
-                  type="password"
-                  id="alta-password"
-                  name="alta-password"
-                  minlength="6"
-                  placeholder="••••••"
-                  required
-                />
-              </div>
-
-              <button type="button" class="btn btn-alta" id="btn-alta" onclick="crearUsuario()">
-                Registrar cuenta &rarr;
-              </button>
-            </form>
-          </div>
+            <button type="button" class="btn btn-alta" id="btn-alta" onclick="crearUsuario()">
+              + Registrar usuario
+            </button>
+          </form>
         </section>
 
-        <!-- 2. BAJA DE USUARIO -->
-        <section class="panel panel-baja">
-          <div>
-            <div class="panel-head">
-              <div>
-                <h2>Revocar Acceso</h2>
-                <p>Verifica existencia antes de purgar.</p>
+        <!-- 3 y 4. CONTROL DE SESIÓN -->
+        <section class="op-card op-sesion">
+          <div class="op-header">
+            <h2>Autenticación</h2>
+            <span class="op-code">03–04 · AUTH</span>
+          </div>
+          <p class="op-desc">Inicia o cierra la sesión de una cuenta existente.</p>
+
+          <form id="form-login">
+            <div class="field">
+              <div class="field-top">
+                <label for="login-usuario">Usuario</label>
               </div>
-              <span class="cmd-tag">02 / BAJA</span>
+              <input
+                type="text"
+                id="login-usuario"
+                name="login-usuario"
+                placeholder="tu_usuario"
+                autocomplete="off"
+                required
+              />
             </div>
 
-            <form id="form-baja">
-              <div class="campo">
-                <div class="campo-label-row">
-                  <label for="baja-usuario">Usuario objetivo</label>
-                  <span class="requisito-tag">existente</span>
-                </div>
-                <input
-                  type="text"
-                  id="baja-usuario"
-                  name="baja-usuario"
-                  placeholder="usuario a eliminar"
-                  autocomplete="off"
-                  required
-                />
+            <div class="field">
+              <div class="field-top">
+                <label for="login-password">Contraseña</label>
               </div>
+              <input
+                type="password"
+                id="login-password"
+                name="login-password"
+                placeholder="••••••"
+                required
+              />
+            </div>
 
-              <button type="button" class="btn btn-baja" id="btn-baja" onclick="eliminarUsuario()">
-                Eliminar registro
+            <div class="btn-group-2">
+              <button type="button" class="btn btn-conectar" id="btn-conectar" onclick="intentarConectar()">
+                Conectar
               </button>
-            </form>
-          </div>
+              <button type="button" class="btn btn-desconectar" id="btn-desconectar" onclick="intentarDesconectar()">
+                Desconectar
+              </button>
+            </div>
+          </form>
         </section>
 
-        <!-- 3 y 4. CONEXIÓN / DESCONEXIÓN -->
-        <section class="panel panel-sesion">
-          <div>
-            <div class="panel-head">
-              <div>
-                <h2>Control de Sesión</h2>
-                <p>Autentica credenciales o cierra turno activo.</p>
+        <!-- 2. ZONA DE PELIGRO: BAJA -->
+        <section class="op-card danger-zone">
+          <div class="op-header">
+            <h2>Revocar acceso</h2>
+            <span class="op-code">02 · DELETE</span>
+          </div>
+          <p class="op-desc">Elimina permanentemente un usuario del registro.</p>
+
+          <form id="form-baja">
+            <div class="field">
+              <div class="field-top">
+                <label for="baja-usuario">Usuario a eliminar</label>
+                <span class="field-hint">existente</span>
               </div>
-              <span class="cmd-tag">03-04 / AUTH</span>
+              <input
+                type="text"
+                id="baja-usuario"
+                name="baja-usuario"
+                placeholder="usuario objetivo"
+                autocomplete="off"
+                required
+              />
             </div>
 
-            <form id="form-login">
-              <div class="campo">
-                <div class="campo-label-row">
-                  <label for="login-usuario">Usuario</label>
-                </div>
-                <input
-                  type="text"
-                  id="login-usuario"
-                  name="login-usuario"
-                  placeholder="tu_usuario"
-                  autocomplete="off"
-                  required
-                />
-              </div>
+            <button type="button" class="btn btn-baja" id="btn-baja" onclick="eliminarUsuario()">
+              Eliminar cuenta
+            </button>
+          </form>
+        </section>
+      </aside>
 
-              <div class="campo">
-                <div class="campo-label-row">
-                  <label for="login-password">Contraseña</label>
-                </div>
-                <input
-                  type="password"
-                  id="login-password"
-                  name="login-password"
-                  placeholder="••••••"
-                  required
-                />
-              </div>
+      <!-- PANEL DERECHO: CONSOLA DE EVENTOS + TABLA -->
+      <main class="main-content">
+        <!-- Log de operaciones -->
+        <div id="caja-mensaje" class="alerta info">
+          <span id="texto-mensaje">Sistema listo. Esperando operación...</span>
+        </div>
 
-              <div class="acciones-sesion">
-                <button type="button" class="btn btn-conectar" id="btn-conectar" onclick="intentarConectar()">
-                  Conectar
-                </button>
-                <button type="button" class="btn btn-desconectar" id="btn-desconectar" onclick="intentarDesconectar()">
-                  Desconectar
-                </button>
-              </div>
-            </form>
+        <!-- Tabla de auditoría y estado de usuarios -->
+        <section class="directory-card">
+          <div class="directory-toolbar">
+            <div class="directory-title-group">
+              <h2>
+                Auditoría de Cuentas
+                <span class="op-code">05 · GET</span>
+              </h2>
+              <p>Estado de conexión, historial de actividad y recuento de sesiones.</p>
+            </div>
+
+            <button type="button" class="btn btn-sync" id="btn-listar" onclick="mostrarUsuarios()">
+              <span class="sync-icon">↻</span> Sincronizar tabla
+            </button>
+          </div>
+
+          <div class="table-container">
+            <table id="tabla-usuarios">
+              <thead>
+                <tr>
+                  <th>Usuario</th>
+                  <th>Estado</th>
+                  <th>Última conexión</th>
+                  <th>Tiempo total conectado</th>
+                  <th>Accesos</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-tabla-usuarios"></tbody>
+            </table>
           </div>
         </section>
       </main>
-
-      <!-- 5. LISTADO DE USUARIOS -->
-      <section class="panel-directorio">
-        <div class="directorio-top">
-          <div class="directorio-titulo">
-            <span class="cmd-tag">05 / LISTADO</span>
-            <h2>Directorio de Cuentas</h2>
-          </div>
-          <button type="button" class="btn btn-listar" id="btn-listar" onclick="mostrarUsuarios()">
-            ↻ Sincronizar tabla
-          </button>
-        </div>
-
-        <div class="tabla-scroll">
-          <table id="tabla-usuarios">
-            <thead>
-              <tr>
-                <th>Usuario</th>
-                <th>Estado</th>
-                <th>Ultima conexión</th>
-                <th>Tiempo total Conectado</th>
-                <th>Accesos</th>
-              </tr>
-            </thead>
-            <tbody id="cuerpo-tabla-usuarios">
-            
-            </tbody>
-          </table>
-        </div>
-      </section>
     </div>
+
+    <script src="ObjetoUsuarios.js"></script>
   </body>
-  <script src="ObjetoUsuarios.js"></script>
 </html>
