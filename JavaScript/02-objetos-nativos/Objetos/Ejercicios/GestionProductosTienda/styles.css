@@ -1,0 +1,529 @@
+:root {
+  --bg-page: #f4f6f9;
+  --dot-color: #cbd5e1;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafc;
+  --border: #e2e8f0;
+  --border-hover: #94a3b8;
+  
+  --primary: #2563eb;       /* Azul cobalto */
+  --primary-soft: #eff6ff;
+  --emerald: #059669;       /* Verde stock */
+  --emerald-soft: #ecfdf5;
+  --amber: #d97706;         /* Ámbar poco stock */
+  --amber-soft: #fffbeb;
+  --rose: #e11d48;          /* Coral descuento / sin stock */
+  --rose-soft: #fff1f2;
+  --violet: #7c3aed;        /* Violeta KPI */
+  --violet-soft: #f5f3ff;
+
+  --text-main: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-page);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text-main);
+  font-family: 'Space Grotesk', sans-serif;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.dashboard-wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   1. HEADER Y BUSCADOR POR ID
+   ========================================= */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: var(--surface);
+  padding: 1.25rem 1.75rem;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.75rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pulse-dot {
+  width: 12px;
+  height: 12px;
+  background: var(--emerald);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--emerald-soft);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+.brand h1 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-main);
+}
+
+.brand .accent {
+  color: var(--primary);
+}
+
+.id-finder {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--surface-subtle);
+  padding: 0.45rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.mono-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.id-input {
+  width: 85px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  color: var(--text-main);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.id-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.btn-action {
+  background: var(--text-main);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.45rem 1rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-action:hover {
+  background: var(--primary);
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   2. TARJETAS KPI (MÉTRICAS)
+   ========================================= */
+.bento-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; bottom: 0; width: 5px;
+}
+
+.highlight-cyan::before { background: var(--primary); }
+.highlight-danger::before { background: var(--rose); }
+.highlight-purple::before { background: var(--violet); }
+
+.kpi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.65rem;
+}
+
+.op-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.kpi-header .icon {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+.kpi-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.25rem;
+}
+
+.highlight-cyan .kpi-value { color: var(--primary); }
+.highlight-danger .kpi-value { color: var(--rose); font-size: 1.45rem; margin-top: 0.35rem; }
+
+.kpi-sub {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.status-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.status-badge.alert {
+  background: var(--rose-soft);
+  color: var(--rose);
+  border: 1px solid #fecdd3;
+}
+
+.status-badge.safe {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border: 1px solid #a7f3d0;
+}
+
+.array-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.array-tags span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--violet-soft);
+  border: 1px solid #ddd6fe;
+  color: var(--violet);
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
+}
+
+/* =========================================
+   3. BOTONERA DE FILTROS
+   ========================================= */
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.tab {
+  cursor: pointer;
+  padding: 0.65rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.tab span {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--primary);
+  margin-right: 4px;
+}
+
+.tab:hover {
+  border-color: var(--border-hover);
+  color: var(--text-main);
+  transform: translateY(-1px);
+}
+
+.tab.active {
+  background: var(--text-main);
+  border-color: var(--text-main);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+.tab.active span {
+  color: #60a5fa;
+}
+
+/* =========================================
+   4. GRID Y TARJETAS DE PRODUCTO
+   ========================================= */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.product-card.out-of-stock {
+  background: #fafafa;
+  border-color: #fecdd3;
+}
+
+.product-card.out-of-stock .img-container img,
+.product-card.out-of-stock .img-fallback {
+  opacity: 0.55;
+  filter: grayscale(60%);
+}
+
+.product-card.highlighted {
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.id-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--surface-subtle);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.cat-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid #bfdbfe;
+}
+
+/* Contenedor de Imagen */
+.img-container {
+  height: 150px;
+  background: var(--surface-subtle);
+  border: 1px solid #f1f5f9;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  transition: background 0.2s;
+}
+
+.product-card:hover .img-container {
+  background: #f1f5f9;
+}
+
+.img-container img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .img-container img {
+  transform: scale(1.06);
+}
+
+.img-fallback {
+  display: none;
+  font-size: 3.5rem;
+}
+
+.card-body h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.75rem;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+
+.price-group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.price {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Estados de stock */
+.stock {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
+}
+
+.stock.ok {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.stock.low {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.stock.empty {
+  background: var(--rose-soft);
+  color: var(--rose);
+}
+
+.subtotal {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* =========================================
+   5. ARREGLO VISUAL DEL DESCUENTO (.has-discount)
+   ========================================= */
+.product-card.has-discount {
+  border-color: #fecdd3;
+}
+
+.discount-ribbon {
+  position: absolute;
+  top: 4.15rem;       /* Baja justo debajo de la fila de ID y Categoría */
+  right: 1.85rem;     /* Se alinea dentro de la esquina superior derecha de la foto */
+  background: var(--rose);
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(225, 29, 72, 0.25);
+  z-index: 2;
+  /* Quitamos la rotación diagonal para que sea una etiqueta limpia sobre la imagen */
+  transform: none; 
+}
+
+/* Invertimos visualmente el orden para que el precio rebajado (que en tu JS tiene .old-price)
+   aparezca primero y destacado, y el precio original aparezca detrás y tachado */
+.has-discount .price-group {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+/* En tu JS este span tiene el cálculo ya descontado (58.5 €) */
+.has-discount .old-price {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--rose);
+  text-decoration: none;
+}
+
+/* En tu JS este segundo span tiene el precio original sin rebaja (65 €) */
+.has-discount .price:not(.old-price) {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* Mensaje vacío por si una búsqueda por ID no encuentra resultados */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem;
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: 20px;
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+}
