@@ -88,3 +88,4 @@ function crearTabla(filas, columnas, valorInicial = "") {
 function numAleat(min = 0, max) {
   return (random = Math.floor(Math.random() * max) + min);
 }
+
