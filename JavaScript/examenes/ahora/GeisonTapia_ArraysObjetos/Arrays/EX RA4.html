@@ -1,62 +1,74 @@
 <!DOCTYPE html>
 <html>
- <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
- <style type="text/css">
- body{
-	text-align:center;
-    font-family:'Bookman Old Style',Bookman;
-    color:#29220A;
-     }
- #principal{
- 	width:400px;
-	height:250px;
-	margin-left:auto;
-	margin-right:auto;
-	} 
-	table{
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<style type="text/css">
+		body {
+			text-align: center;
+			font-family: 'Bookman Old Style', Bookman;
+			color: #29220A;
+		}
+
+		#principal {
+			width: 400px;
+			height: 250px;
+			margin-left: auto;
+			margin-right: auto;
+		}
+
+		table {
 			background-color: #EFF2FB;
-			text-align:center;
-			width:350px;
+			text-align: center;
+			width: 350px;
 			border: 1px solid #D0A9F5;
 			font-family: 'Cherry Swash', cursive;
 		}
-				
-	td{
+
+		td {
 			border: 1px solid #D0A9F5;
 		}
-	.jugador {
-	background-color:#ADFF2F;
-	}
-	.total {
-	background-color:#AF7AC5;
-	}
 
- </style>
-<script>
-</script>
+		.jugador {
+			background-color: #ADFF2F;
+		}
+
+		.total {
+			background-color: #AF7AC5;
+		}
+
+		.resaltado{
+			background-color: #234123;
+			color: #fff;
+		}
+	</style>
+	<script>
+	</script>
 </head>
+
 <body>
-<h1> ¡Juega a los dados! </h1>
-Indica cuantos jugadores sois 
-<select id="jug">
-<option value= selected>Dos</option>
-<option value=>Tres</option>
-<option value=>Cuatro</option>
-</select>
-</br></br>
-Indica con cuantos dados quereis jugar
-<select id="dados" >
-<option value=>Dos</option>
-<option value=>Tres</option>
-<option value=>Cuatro</option>
-<option value=>Cinco</option>
-</select>
-<br><br></br> 
-<input type="button" value="Lanzar dados" >
-</br> </br> </br> 
-<div id="principal"></div>
-<h3 id="ganador" ></h3>
+	<h1> ¡Juega a los dados! </h1>
+	Indica cuantos jugadores sois
+	<select id="jug" onchange="lanzarDatos()">
+		<option value="2" selected>Dos</option>
+		<option value="3">Tres</option>
+		<option value="4">Cuatro</option>
+	</select>
+	</br></br>
+	Indica con cuantos dados quereis jugar
+	<select id="dados" onchange="lanzarDatos()">
+		<option value="2" selected>Dos</option>
+		<option value="3">Tres</option>
+		<option value="4">Cuatro</option>
+		<option value="5">Cinco</option>
+	</select>
+	<br><br></br>
+	<input type="button" value="Lanzar dados" onclick="lanzarDatos()">
+	</br> </br> </br>
+	<div id="principal"></div>
+	<h3 id="ganador"></h3>
+	<script src="script.js"></script>
 </body>
+
 </html>
